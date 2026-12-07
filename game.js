@@ -1,18 +1,18 @@
 import { BOARD_COLUMNS as COLS, BOARD_ROWS as ROWS, SHAPES, makeBoard, selectOpeningClues } from './board.js';
-import { paintPiece } from './art.js';
+import { paintPiece } from './art.js?v=5';
 
 const SIZE = ROWS * COLS;
 const TARGET = 8;
 const SAVE_KEY = 'mist-crown-v1';
 
 const NAMES = {
-  crown: '皇冠',
-  gem: '蓝宝石金饰',
-  die: '骰子',
-  key: '钥匙',
-  anchor: '船锚',
-  chest: '宝箱',
-  bow: '弓弩',
+  crown: '圣诞老人头像',
+  gem: '圣诞袜',
+  die: '礼盒',
+  key: '拐杖糖',
+  anchor: '蝴蝶结铃铛',
+  chest: '雪橇货箱',
+  bow: '圣诞松枝',
 };
 
 const $ = (id) => document.getElementById(id);
@@ -163,7 +163,7 @@ function start(saved) {
   setMode('dig');
   $('map-id').textContent = '地块 ' + Number(board.seed).toString(36).toUpperCase().padStart(7, '0');
   render();
-  if (win) announce('八顶皇冠已经找齐。');
+  if (win) announce('八个圣诞老人头像已经找齐。');
   else if (!saved) announce('中央已免费揭开 3 格。选一格迷雾开始挖掘。');
   else announce('选一格迷雾继续探索。');
   save();
@@ -232,8 +232,8 @@ function act(index, tool) {
     const type = itemAt(index);
     if (type === 'crown') crowns++;
     win = crowns === TARGET;
-    if (win) announce('找齐八顶皇冠！本局共挖掘 ' + digs + ' 次。');
-    else if (type === 'crown') announce(coordinate(index) + ' 挖到皇冠，还差 ' + (TARGET - crowns) + ' 顶。');
+    if (win) announce('找齐八个圣诞老人头像！本局共挖掘 ' + digs + ' 次。');
+    else if (type === 'crown') announce(coordinate(index) + ' 找到圣诞老人头像，还差 ' + (TARGET - crowns) + ' 个。');
     else if (type) announce(coordinate(index) + ' 露出了' + NAMES[type] + '的一部分。');
     else announce(coordinate(index) + ' 是空地。');
   }
@@ -244,7 +244,7 @@ function act(index, tool) {
 function render() {
   $('crowns').textContent = crowns;
   $('digs').textContent = digs;
-  $('map-state').textContent = win ? '皇冠已找齐' : '皇冠 ' + crowns + ' / ' + TARGET;
+  $('map-state').textContent = win ? '头像已找齐' : '头像 ' + crowns + ' / ' + TARGET;
   $('map-state').classList.toggle('is-complete', win);
   progress.setAttribute('aria-valuenow', crowns);
   for (const [index, segment] of [...progress.children].entries()) {
