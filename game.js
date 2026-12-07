@@ -1,9 +1,9 @@
-import { BOARD_COLUMNS as COLS, BOARD_ROWS as ROWS, SHAPES, makeBoard, selectOpeningClues } from './board.js';
-import { paintPiece } from './art.js?v=5';
+import { BOARD_COLUMNS as COLS, BOARD_ROWS as ROWS, SHAPES, makeBoard, selectOpeningClues } from './board.js?v=6';
+import { paintPiece } from './art.js?v=6';
 
 const SIZE = ROWS * COLS;
 const TARGET = 8;
-const SAVE_KEY = 'mist-crown-v1';
+const SAVE_KEY = 'mist-crown-v2';
 
 const NAMES = {
   crown: '圣诞老人头像',
@@ -11,8 +11,8 @@ const NAMES = {
   die: '礼盒',
   key: '拐杖糖',
   anchor: '蝴蝶结铃铛',
-  chest: '雪橇货箱',
-  bow: '圣诞松枝',
+  chest: '圣诞箱',
+  bow: '圣诞树',
 };
 
 const $ = (id) => document.getElementById(id);

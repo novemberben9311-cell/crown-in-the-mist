@@ -128,62 +128,44 @@ const giftItemPainters = (() => {
 
   function stocking(ctx) {
     ctx.beginPath();
-    ctx.moveTo(56, 18);
-    ctx.bezierCurveTo(53, 9, 58, 7, 62, 12);
-    ctx.quadraticCurveTo(65, 16, 61, 23);
-    ctx.strokeStyle = '#e3b564';
-    ctx.lineWidth = 2.7;
-    ctx.stroke();
-
-    ctx.beginPath();
-    ctx.moveTo(56, 22);
-    ctx.lineTo(85, 32);
-    ctx.bezierCurveTo(81, 45, 75, 56, 76, 62);
-    ctx.bezierCurveTo(81, 77, 70, 87, 55, 87);
-    ctx.bezierCurveTo(42, 90, 24, 96, 15, 85);
-    ctx.bezierCurveTo(6, 72, 12, 59, 25, 59);
-    ctx.bezierCurveTo(31, 56, 42, 63, 46, 57);
-    ctx.bezierCurveTo(50, 51, 52, 36, 56, 22);
+    ctx.moveTo(36, 19);
+    ctx.quadraticCurveTo(58, 17, 84, 14);
+    ctx.bezierCurveTo(79, 32, 76, 44, 81, 62);
+    ctx.bezierCurveTo(85, 74, 73, 81, 59, 87);
+    ctx.bezierCurveTo(46, 92, 26, 97, 15, 89);
+    ctx.bezierCurveTo(6, 82, 12, 72, 27, 70);
+    ctx.quadraticCurveTo(45, 67, 42, 57);
+    ctx.lineTo(36, 19);
     ctx.closePath();
-    finish(ctx, gradient(ctx, berry, 29, 34, 72, 91), ink, 1.65);
+    finish(ctx, gradient(ctx, ['#f37b72', '#c63848', '#9b223c', '#731b34'], 29, 28, 80, 89), ink, 1.5);
     ctx.save();
     ctx.clip();
     ctx.beginPath();
-    ctx.moveTo(14, 58);
-    ctx.bezierCurveTo(25, 56, 34, 63, 33, 72);
-    ctx.bezierCurveTo(32, 86, 26, 93, 20, 94);
-    ctx.lineTo(7, 91);
+    ctx.moveTo(11, 74);
+    ctx.quadraticCurveTo(33, 78, 37, 94);
+    ctx.lineTo(10, 93);
     ctx.closePath();
-    finish(ctx, gradient(ctx, ['#f4d6a0', '#dfad6d', '#bd775a'], 13, 61, 29, 91), '#934f43', 1.05);
+    finish(ctx, '#b82740', '#f5ac93', 1.35);
     ctx.beginPath();
-    ctx.moveTo(73, 57);
-    ctx.bezierCurveTo(68, 55, 65, 60, 64, 67);
-    ctx.bezierCurveTo(62, 72, 64, 82, 69, 88);
-    ctx.lineTo(82, 83);
-    ctx.lineTo(86, 62);
+    ctx.moveTo(79, 55);
+    ctx.quadraticCurveTo(62, 59, 66, 82);
+    ctx.lineTo(86, 79);
     ctx.closePath();
-    finish(ctx, gradient(ctx, ['#f7dbad', '#dfad6d', '#be805c'], 73, 62, 69, 88), '#934f43', 1.15);
-    line(ctx, [[34, 77], [43, 74], [53, 72], [63, 74]], '#eccf8f', 1.1);
-    line(ctx, [[34, 81], [43, 78], [53, 76], [62, 78]], '#8c3c47', 1.35);
-    spark(ctx, 58, 52, 7, '#f2ce85');
-    spark(ctx, 70, 50, 4.2, '#ebc482');
-    spark(ctx, 49, 63, 4.7, '#e6b97c');
-    spark(ctx, 46, 82, 3.3, '#d79470');
-    for (const [x, y] of [[36, 70], [43, 68], [59, 62], [62, 45], [53, 45]]) oval(ctx, x, y, 0.7, 1, '#e8b87a', null);
+    finish(ctx, '#a0233d', '#e98b87', 1.25);
+    line(ctx, [[45, 32], [50, 54], [48, 66]], '#f68a84', 1.6);
     ctx.restore();
-
     ctx.beginPath();
-    ctx.moveTo(54, 15);
-    ctx.quadraticCurveTo(67, 12, 88, 26);
-    ctx.quadraticCurveTo(88, 33, 84, 41);
-    ctx.quadraticCurveTo(72, 34, 52, 31);
-    ctx.quadraticCurveTo(51, 25, 54, 15);
+    ctx.moveTo(30, 12);
+    ctx.quadraticCurveTo(48, 10, 83, 7);
+    ctx.quadraticCurveTo(88, 7, 86, 23);
+    ctx.quadraticCurveTo(64, 29, 36, 28);
+    ctx.quadraticCurveTo(30, 26, 30, 12);
     ctx.closePath();
-    finish(ctx, gradient(ctx, wool, 65, 17, 70, 40), '#74474a', 1.5);
-    for (const [x, y] of [[57, 20], [62, 21], [67, 23], [72, 25], [77, 28], [82, 31]]) {
-      line(ctx, [[x, y], [x - 1.3, y + 9]], '#bfa58f', 0.8);
-    }
-    line(ctx, [[56, 18], [62, 18], [72, 22], [84, 28]], '#fffae8', 1.3);
+    finish(ctx, gradient(ctx, wool, 44, 9, 50, 30), '#674349', 1.3);
+    polygon(ctx, [[72, 14], [63, 10], [62, 5], [71, 7], [75, 12]], '#2b7952', '#224d3b', .85);
+    polygon(ctx, [[76, 14], [78, 6], [88, 5], [85, 10], [80, 14]], '#438657', '#224d3b', .85);
+    oval(ctx, 75, 14, 4.1, 2.05, '#c82b43', '#6a2637', .8);
+    oval(ctx, 81, 15, 3.3, 1.85, '#e45755', '#6a2637', .75);
   }
 
   function present(ctx) {
@@ -231,88 +213,52 @@ const giftItemPainters = (() => {
     oval(ctx, 50.7, 28, 4.6, 4.1, gradient(ctx, brass, 47, 25, 55, 34), '#825234', 1);
   }
 
-  function sleigh(ctx) {
-    const runner = gradient(ctx, brass, 14, 75, 76, 96);
-    for (const points of [
-      [[22, 71], [26, 71], [24, 91], [20, 91]],
-      [[65, 72], [69, 69], [74, 90], [69, 91]],
-    ]) polygon(ctx, points, runner, '#644630', 1);
+  function santaChest(ctx) {
+    const metal = gradient(ctx, brass, 13, 22, 85, 91);
     ctx.beginPath();
-    ctx.moveTo(6, 87);
-    ctx.bezierCurveTo(10, 89, 19, 89, 28, 89);
-    ctx.lineTo(74, 89);
-    ctx.bezierCurveTo(82, 88, 89, 84, 92, 78);
-    ctx.bezierCurveTo(96, 75, 98, 78, 97, 83);
-    ctx.bezierCurveTo(94, 91, 86, 96, 76, 96);
-    ctx.lineTo(20, 96);
-    ctx.bezierCurveTo(15, 96, 9, 95, 6, 92);
+    ctx.moveTo(7, 43);
+    ctx.quadraticCurveTo(7, 13, 21, 13);
+    ctx.lineTo(79, 13);
+    ctx.quadraticCurveTo(93, 13, 93, 43);
+    ctx.lineTo(93, 82);
+    ctx.quadraticCurveTo(93, 89, 88, 89);
+    ctx.lineTo(12, 89);
+    ctx.quadraticCurveTo(7, 89, 7, 82);
     ctx.closePath();
-    finish(ctx, runner, '#5c4230', 1.5);
-    line(ctx, [[10, 91], [26, 92], [74, 92], [83, 90], [91, 85]], '#f6df99', 1.1);
-
-    ctx.beginPath();
-    ctx.moveTo(12, 31);
-    ctx.quadraticCurveTo(13, 17, 22, 17);
-    ctx.lineTo(58, 17);
-    ctx.quadraticCurveTo(68, 18, 71, 32);
-    ctx.lineTo(69, 61);
-    ctx.lineTo(13, 61);
-    ctx.closePath();
-    const wood = gradient(ctx, ['#dda47c', '#aa6f57', '#784937', '#5d3840'], 23, 16, 61, 65);
-    finish(ctx, wood, '#4f3029', 1.45);
+    finish(ctx, gradient(ctx, ['#d78c6d', '#9f523b', '#794537', '#553034'], 19, 13, 63, 88), ink, 1.6);
     ctx.save();
     ctx.clip();
-    line(ctx, [[13, 32], [35, 30], [57, 30], [72, 32]], '#693f35', 1.35);
-    line(ctx, [[13, 34], [35, 32], [57, 32], [72, 34]], '#e6aa76', 1.1);
-    line(ctx, [[12, 42], [72, 42]], '#4d2f2b', 1.5);
-    line(ctx, [[14, 53], [70, 53]], '#663b36', 0.95);
-    line(ctx, [[25, 25], [34, 24], [41, 25]], '#e9b187', 0.9);
-    line(ctx, [[44, 48], [52, 48], [60, 47]], '#d69270', 0.85);
-    for (const x of [20, 61]) {
-      polygon(ctx, [[x - 2, 16], [x + 2, 16], [x + 3, 61], [x - 3, 61]], runner, '#72472f', 0.85);
-      for (const y of [23, 36, 50]) oval(ctx, x, y, 0.95, 1.3, '#fff0b3', '#865632', 0.45);
+    line(ctx, [[8, 26], [91, 26]], '#efb78b', 1.2);
+    for (const y of [33, 61, 76]) {
+      line(ctx, [[8, y], [93, y]], '#60382d', 1.4);
+      line(ctx, [[8, y + 2], [93, y + 2]], '#d39271', 1);
     }
+    polygon(ctx, [[15, 11], [22, 11], [21, 90], [14, 90]], metal, '#73422d', .85);
+    polygon(ctx, [[77, 11], [84, 11], [86, 90], [79, 90]], metal, '#73422d', .85);
+    line(ctx, [[8, 46], [92, 46]], ink, 3);
+    line(ctx, [[8, 49], [92, 49]], '#d8a368', 1.7);
     ctx.restore();
-    polygon(ctx, [[38, 39], [45, 39], [46, 46], [43, 51], [39, 50], [37, 46]], runner, '#5f3a30', 0.9);
-    oval(ctx, 41.6, 45, 0.9, 1.4, '#59342e', null);
-
-    ctx.beginPath();
-    ctx.moveTo(7, 49);
-    ctx.bezierCurveTo(11, 46, 18, 53, 23, 54);
-    ctx.lineTo(65, 54);
-    ctx.bezierCurveTo(75, 53, 81, 46, 85, 35);
-    ctx.bezierCurveTo(88, 26, 94, 24, 96, 31);
-    ctx.bezierCurveTo(98, 37, 94, 43, 93, 49);
-    ctx.bezierCurveTo(91, 67, 82, 77, 72, 79);
-    ctx.lineTo(26, 79);
-    ctx.bezierCurveTo(13, 79, 7, 69, 7, 57);
-    ctx.closePath();
-    finish(ctx, gradient(ctx, berry, 27, 48, 77, 82), ink, 1.7);
-    ctx.beginPath();
-    ctx.moveTo(9, 52);
-    ctx.quadraticCurveTo(17, 59, 25, 59);
-    ctx.lineTo(65, 59);
-    ctx.bezierCurveTo(79, 57, 85, 47, 89, 35);
-    ctx.quadraticCurveTo(91, 30, 94, 32);
-    ctx.strokeStyle = '#efc47b';
-    ctx.lineWidth = 2.15;
-    ctx.stroke();
-    ctx.beginPath();
-    ctx.moveTo(15, 66);
-    ctx.quadraticCurveTo(20, 72, 29, 73);
-    ctx.lineTo(69, 73);
-    ctx.quadraticCurveTo(81, 71, 88, 54);
-    ctx.strokeStyle = '#d48e60';
-    ctx.lineWidth = 1.25;
-    ctx.stroke();
-    spark(ctx, 49, 66, 5.1, '#f5cf8b');
-    spark(ctx, 39, 66, 2.6, '#dca775');
-    spark(ctx, 59, 66, 2.6, '#dca775');
-    oval(ctx, 23, 64, 1.2, 1.55, '#a56747', null);
-    oval(ctx, 72, 65, 1.2, 1.55, '#a56747', null);
+    for (const x of [18, 82]) {
+      for (const y of [24, 39, 63, 81]) oval(ctx, x, y, 1.1, 1.45, '#fae2a1', '#7c5034', .5);
+    }
+    polygon(ctx, [[45, 43], [55, 43], [56, 53], [51, 59], [45, 56]], metal, '#59312b', 1.1);
+    oval(ctx, 50, 50, 1.15, 2.25, '#62352b', null);
+    // A cranberry leather tag hangs from the lid by its twine.
+    line(ctx, [[65, 18], [59, 28], [62, 45]], '#f0d3a0', 1.7);
+    polygon(ctx, [[58, 32], [63, 28], [73, 34], [71, 54], [60, 52]], '#9d3043', '#5d2635', 1.1);
+    oval(ctx, 63, 33, 1, 1.45, '#efcc91', null);
+    spark(ctx, 66, 44, 4.4, '#ffe6ae');
+    // Holly, berries, and a cream snowflake identify Santa’s cargo.
+    polygon(ctx, [[41, 19], [33, 20], [34, 15], [30, 14], [35, 9], [41, 11], [45, 17]], '#377354', '#204b39', .8);
+    polygon(ctx, [[42, 19], [47, 12], [54, 10], [53, 15], [57, 16], [53, 20], [49, 23]], '#518755', '#204b39', .8);
+    oval(ctx, 43, 19, 2.5, 3.8, '#dc4c50', '#762139', .7);
+    oval(ctx, 47, 20, 2.1, 3.05, '#b82e44', '#762139', .65);
+    for (const [dx, dy] of [[0, 6], [3.7, 3.5], [3.7, -3.5]]) {
+      line(ctx, [[34 - dx, 68 - dy], [34 + dx, 68 + dy]], '#f0ce9e', 1.05);
+    }
   }
 
-  return { crown: santa, gem: stocking, die: present, chest: sleigh };
+  return { crown: santa, gem: stocking, die: present, chest: santaChest };
 })();
 
 function paintGiftItem(ctx, type) {
@@ -328,7 +274,6 @@ function paintGiftItem(ctx, type) {
 
 const paintDecoration = (() => {
   const ribbonEdge = '#542423';
-  const evergreen = '#173f32';
 
   function gradient(ctx, x1, y1, x2, y2, colors) {
     const fill = ctx.createLinearGradient(x1, y1, x2, y2);
@@ -360,59 +305,36 @@ const paintDecoration = (() => {
 
   function candyCane(ctx) {
     ctx.save();
-    ctx.scale(100 / 3, 100 / 2);
+    ctx.scale(50, 100 / 3);
     ctx.beginPath();
-    ctx.moveTo(0.39, 1.46);
-    ctx.quadraticCurveTo(0.69, 1.46, 1.04, 1.41);
-    ctx.lineTo(2.33, 1.41);
-    ctx.bezierCurveTo(2.53, 1.41, 2.60, 1.29, 2.60, 1.11);
-    ctx.lineTo(2.60, 0.54);
-    ctx.bezierCurveTo(2.60, 0.41, 2.55, 0.35, 2.47, 0.35);
-    ctx.bezierCurveTo(2.37, 0.35, 2.33, 0.43, 2.33, 0.56);
-    ctx.lineTo(2.33, 0.65);
-    ctx.bezierCurveTo(2.33, 0.84, 2.03, 0.85, 2.03, 0.65);
-    ctx.lineTo(2.03, 0.55);
-    ctx.bezierCurveTo(2.03, 0.22, 2.20, 0.07, 2.48, 0.07);
-    ctx.bezierCurveTo(2.76, 0.07, 2.91, 0.25, 2.91, 0.55);
-    ctx.lineTo(2.91, 1.14);
-    ctx.bezierCurveTo(2.91, 1.53, 2.69, 1.73, 2.34, 1.73);
-    ctx.lineTo(1.04, 1.73);
-    ctx.quadraticCurveTo(0.69, 1.68, 0.39, 1.68);
-    ctx.bezierCurveTo(0.22, 1.68, 0.22, 1.46, 0.39, 1.46);
+    ctx.moveTo(1.1, 2.72);
+    ctx.lineTo(1.47, .78);
+    ctx.bezierCurveTo(1.56, .29, .91, .18, .77, .64);
+    ctx.quadraticCurveTo(.66, .91, .49, .78);
+    ctx.quadraticCurveTo(.34, .69, .4, .49);
+    ctx.bezierCurveTo(.62, -.14, 1.96, -.045, 1.86, .81);
+    ctx.lineTo(1.49, 2.79);
+    ctx.quadraticCurveTo(1.44, 3, 1.25, 2.96);
+    ctx.quadraticCurveTo(1.07, 2.92, 1.1, 2.72);
     ctx.closePath();
-    finish(ctx, gradient(ctx, 1.3, 1.41, 1.3, 1.74, ['#fff9e1', '#fff1d2', '#deb4a3']), ribbonEdge, 0.058);
-
+    finish(ctx, gradient(ctx, .5, .9, 1.92, 1.13, ['#fff6e0', '#fffdf1', '#e4c7a8']), ribbonEdge, .045);
     ctx.save();
     ctx.clip();
-    const red = gradient(ctx, 1.7, 0.13, 2.38, 1.8, ['#f56c67', '#d32f42', '#9b2637']);
-    for (let x = -1.04; x < 3.15; x += 0.46) {
+    const red = gradient(ctx, .45, 0, 1.88, .9, ['#e8545c', '#c2263f', '#a51d38']);
+    for (let y = -.8; y < 3.5; y += .43) {
       ctx.beginPath();
-      ctx.moveTo(x, 0);
-      ctx.lineTo(x + 0.22, 0);
-      ctx.lineTo(x + 1.10, 2);
-      ctx.lineTo(x + 0.88, 2);
+      ctx.moveTo(.25, y + .67);
+      ctx.lineTo(1.99, y - .24);
+      ctx.lineTo(1.99, y - .04);
+      ctx.lineTo(.25, y + .87);
       ctx.closePath();
       finish(ctx, red);
-      ctx.beginPath();
-      ctx.moveTo(x + 0.26, 0);
-      ctx.lineTo(x + 1.14, 2);
-      stroke(ctx, '#ed8b82', 0.025);
     }
     ctx.beginPath();
-    ctx.moveTo(0.35, 1.52);
-    ctx.quadraticCurveTo(0.65, 1.52, 1.04, 1.48);
-    ctx.lineTo(2.31, 1.48);
-    ctx.bezierCurveTo(2.55, 1.48, 2.67, 1.33, 2.67, 1.1);
-    ctx.lineTo(2.67, 0.55);
-    ctx.bezierCurveTo(2.67, 0.37, 2.59, 0.28, 2.49, 0.28);
-    stroke(ctx, '#fff8e3a8', 0.045);
-    ctx.beginPath();
-    ctx.moveTo(0.39, 1.63);
-    ctx.quadraticCurveTo(0.69, 1.63, 1.04, 1.68);
-    ctx.lineTo(2.32, 1.68);
-    ctx.bezierCurveTo(2.68, 1.68, 2.85, 1.48, 2.85, 1.13);
-    ctx.lineTo(2.85, 0.56);
-    stroke(ctx, '#84273355', 0.034);
+    ctx.moveTo(1.2, 2.69);
+    ctx.lineTo(1.53, .75);
+    ctx.quadraticCurveTo(1.63, .22, 1.09, .22);
+    stroke(ctx, '#fff8e3b5', .043);
     ctx.restore();
     ctx.restore();
   }
@@ -502,50 +424,6 @@ const paintDecoration = (() => {
     ctx.restore();
   }
 
-  function spruceSprig(ctx, x, y, tipX, tipY, width, light) {
-    const length = Math.hypot(tipX - x, tipY - y);
-    ctx.save();
-    ctx.translate(x, y);
-    ctx.rotate(Math.atan2(tipY - y, tipX - x));
-
-    ctx.beginPath();
-    ctx.moveTo(0, 0);
-    for (let n = 0; n < 5; n++) {
-      const base = 0.08 + n * 0.15;
-      const height = width * (1.06 - n * 0.14);
-      ctx.lineTo(length * base, -height * 0.44);
-      ctx.lineTo(length * (base + 0.20), -height);
-      ctx.lineTo(length * (base + 0.115), -height * 0.28);
-    }
-    ctx.lineTo(length, 0);
-    for (let n = 4; n >= 0; n--) {
-      const base = 0.08 + n * 0.15;
-      const height = width * (0.97 - n * 0.125);
-      ctx.lineTo(length * (base + 0.115), height * 0.29);
-      ctx.lineTo(length * (base + 0.20), height);
-      ctx.lineTo(length * base, height * 0.40);
-    }
-    ctx.closePath();
-    const hues = light ? ['#407e4f', '#2d6848', '#1c493b'] : ['#37684b', '#276046', evergreen];
-    finish(ctx, gradient(ctx, 0.3, -width, 0.3, width, hues), '#153c32', 0.025);
-
-    ctx.beginPath();
-    ctx.moveTo(0.03, 0.018);
-    ctx.quadraticCurveTo(length * 0.46, -0.035, length * 0.95, 0);
-    stroke(ctx, light ? '#88aa61' : '#567d51', 0.025);
-    ctx.beginPath();
-    for (let n = 0; n < 4; n++) {
-      const base = 0.12 + n * 0.17;
-      const height = width * (0.75 - n * 0.11);
-      ctx.moveTo(length * base, 0);
-      ctx.lineTo(length * (base + 0.15), -height);
-      ctx.moveTo(length * base, 0.015);
-      ctx.lineTo(length * (base + 0.12), height * 0.73);
-    }
-    stroke(ctx, light ? '#90ad66' : '#5b8e5d', 0.018);
-    ctx.restore();
-  }
-
   function bauble(ctx, x, y, radius, gold) {
     const colors = gold
       ? ['#fff4b0', '#efb650', '#9e5d30']
@@ -567,60 +445,61 @@ const paintDecoration = (() => {
     stroke(ctx, gold ? '#ffd985' : '#ef7a6e', 0.018);
   }
 
-  function pineBough(ctx) {
+  function christmasTree(ctx) {
     ctx.save();
-    ctx.scale(100 / 3, 100 / 3);
+    ctx.scale(100 / 3, 100 / 4);
     ctx.beginPath();
-    ctx.moveTo(0, 0);
-    ctx.lineTo(3, 0);
-    ctx.lineTo(3, 3);
-    ctx.lineTo(2, 3);
-    ctx.lineTo(2, 2);
-    ctx.lineTo(1, 2);
-    ctx.lineTo(1, 1);
-    ctx.lineTo(0, 1);
+    ctx.moveTo(1.27, 2.68);
+    ctx.lineTo(1.78, 2.68);
+    ctx.lineTo(1.83, 3.79);
+    ctx.quadraticCurveTo(1.55, 3.94, 1.23, 3.81);
     ctx.closePath();
-    ctx.clip();
+    finish(ctx, gradient(ctx, 1.22, 3.4, 1.83, 3.4, ['#683c28','#bc7c4d','#7f4932']), '#553625', .044);
+    ctx.beginPath();
+    ctx.moveTo(1.57, 3.0);
+    ctx.quadraticCurveTo(1.43, 3.27, 1.53, 3.65);
+    stroke(ctx, '#dc9c62', .055);
 
     ctx.beginPath();
-    ctx.moveTo(0.34, 0.56);
-    ctx.bezierCurveTo(0.87, 0.43, 1.70, 0.39, 2.23, 0.74);
-    ctx.bezierCurveTo(2.71, 1.10, 2.63, 2.10, 2.83, 2.88);
-    stroke(ctx, '#483a29', 0.116);
-    stroke(ctx, '#9c7960', 0.044);
-
-    const branches = [
-      [1.33, 0.60, 0.28, 0.50, 0.15, false],
-      [1.44, 0.58, 0.67, 0.28, 0.17, true],
-      [1.73, 0.68, 0.59, 0.77, 0.155, false],
-      [1.95, 0.69, 1.18, 0.19, 0.22, true],
-      [2.27, 0.76, 1.87, 0.12, 0.18, false],
-      [2.43, 0.97, 2.70, 0.15, 0.18, true],
-      [2.40, 1.06, 1.21, 1.02, 0.22, true],
-      [2.61, 1.39, 1.19, 1.57, 0.25, false],
-      [2.68, 1.60, 1.54, 1.89, 0.19, true],
-      [2.61, 1.52, 2.87, 0.73, 0.14, true],
-      [2.70, 1.97, 2.95, 1.32, 0.15, false],
-      [2.76, 2.23, 2.10, 1.91, 0.17, true],
-      [2.80, 2.43, 2.94, 1.91, 0.13, true],
-      [2.82, 2.53, 2.09, 2.42, 0.17, false],
-      [2.79, 2.61, 2.23, 2.86, 0.13, true],
-      [2.77, 2.54, 2.86, 2.91, 0.11, false],
-    ];
-    for (const branch of branches) spruceSprig(ctx, ...branch);
-
-    bauble(ctx, 0.79, 0.64, 0.145, false);
-    bauble(ctx, 1.47, 1.32, 0.18, true);
-    bauble(ctx, 2.54, 0.58, 0.205, true);
-    bauble(ctx, 2.50, 1.78, 0.19, false);
-    bauble(ctx, 2.65, 2.57, 0.19, true);
-    for (const [x, y] of [[0.49, 0.51], [1.78, 0.45], [2.03, 1.40], [2.91, 1.37], [2.29, 2.42]]) {
-      oval(ctx, x, y, 0.042, 0.042, '#f1c15f', '#8c603c', 0.018);
+    ctx.moveTo(1.50, .19);
+    ctx.quadraticCurveTo(1.62, .64, 1.94, 1.08);
+    ctx.lineTo(1.79, 1.06);
+    ctx.quadraticCurveTo(1.94, 1.49, 1.98, 1.98);
+    ctx.quadraticCurveTo(2.24, 2.42, 2.91, 2.78);
+    ctx.quadraticCurveTo(2.6, 2.96, 2.23, 2.83);
+    ctx.quadraticCurveTo(1.88, 3.03, 1.53, 2.91);
+    ctx.quadraticCurveTo(1.08, 3.03, .8, 2.84);
+    ctx.quadraticCurveTo(.45, 2.95, .09, 2.79);
+    ctx.quadraticCurveTo(.77, 2.42, 1.02, 1.98);
+    ctx.quadraticCurveTo(1.07, 1.52, 1.21, 1.07);
+    ctx.lineTo(1.06, 1.11);
+    ctx.quadraticCurveTo(1.38, .62, 1.50, .19);
+    ctx.closePath();
+    finish(ctx, gradient(ctx, .77, .55, 2.29, 2.81, ['#77a467', '#3e8455', '#25644a', '#174638']), '#173e34', .048);
+    ctx.save();
+    ctx.clip();
+    for (const [left, right, depth] of [[1.26, 1.78, .78], [1.16, 1.9, 1.42], [.46, 2.55, 2.59]]) {
+      ctx.beginPath();
+      ctx.moveTo(left, depth);
+      ctx.quadraticCurveTo((left + right) / 2, depth + .29, right, depth - .1);
+      stroke(ctx, '#f6cc80', .045);
     }
+    ctx.restore();
+    for (const [x, y, r, gold] of [[1.39,.62,.075,true],[1.61,1.2,.11,false],[1.38,1.77,.12,true],[1.67,2.43,.15,false],[.71,2.63,.13,false],[2.29,2.64,.13,true]]) {
+      bauble(ctx, x, y, r, gold);
+    }
+    ctx.beginPath();
+    for (let n = 0; n < 10; n++) {
+      const angle = n * Math.PI / 5 - Math.PI / 2;
+      const radius = n % 2 === 0 ? .18 : .082;
+      ctx.lineTo(1.5 + Math.cos(angle) * radius, .24 + Math.sin(angle) * radius);
+    }
+    ctx.closePath();
+    finish(ctx, '#fbd782', '#956337', .025);
     ctx.restore();
   }
 
-  const decorations = { key: candyCane, anchor: ribbonBell, bow: pineBough };
+  const decorations = { key: candyCane, anchor: ribbonBell, bow: christmasTree };
 
   return function paintDecoration(ctx, type) {
     ctx.save();

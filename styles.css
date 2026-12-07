@@ -657,12 +657,6 @@ summary:focus-visible {
   gap: 7px;
 }
 
-.material small {
-  margin-inline-start: 4px;
-  color: var(--muted);
-  font-size: 11px;
-}
-
 .material-icon {
   flex: none;
   display: inline-grid;
@@ -670,26 +664,10 @@ summary:focus-visible {
   width: 21px;
   height: 21px;
   font-size: 13px;
-  border: 1px solid #b37683;
-  border-radius: 5px;
-  color: #61263b;
-  background: #d6989f;
-}
-
-.material-icon.silver {
-  border-color: #91b1b2;
-  color: #365962;
-  background: #c0d5d9;
-}
-
-.material-icon.gold {
-  border-color: #c19d60;
-  color: #6f4b20;
-  background: #e9c887;
+  border: 1px solid #9fbbb3;
 }
 
 .material-icon.empty {
-  border-color: #9fbbb3;
   border-radius: 1px;
   background: var(--empty-ground);
 }
@@ -815,7 +793,7 @@ summary:focus-visible {
   --footprint: #ecc8bc;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: calc(3 * var(--pattern-cell)) auto;
+  grid-template-rows: calc(4 * var(--pattern-cell)) auto;
   justify-items: center;
   align-items: center;
   gap: 5px;

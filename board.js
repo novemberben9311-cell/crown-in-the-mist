@@ -11,12 +11,12 @@ const CLUE_TYPES = ['key', 'anchor', 'die', 'chest', 'bow'];
 
 export const SHAPES = {
   crown: ['#'],
-  gem: ['##'],
-  key: ['..#', '###'],
+  gem: ['#', '#'],
+  key: ['##', '.#', '.#'],
   anchor: ['###', '.#.'],
   die: ['##', '##'],
   chest: ['###', '###'],
-  bow: ['###', '.##', '..#'],
+  bow: ['.#.', '.#.', '###', '.#.'],
 };
 
 function rotateClockwise(tiles) {
@@ -25,7 +25,7 @@ function rotateClockwise(tiles) {
 
 function listPlacements(type) {
   const placements = [];
-  const turns = type === 'crown' || type === 'die' ? 1 : 4;
+  const turns = ['crown', 'die', 'gem', 'bow'].includes(type) ? 1 : 4;
   let tiles = SHAPES[type];
 
   for (let turn = 0; turn < turns; turn++) {
@@ -122,17 +122,6 @@ export function selectOpeningClues(board, isSmallFragment) {
   return findClueTrio(smallFragments) ?? findClueTrio(candidates);
 }
 
-const neighborsByCell = Array.from({ length: SIZE }, (_, cell) => {
-  const row = Math.floor(cell / BOARD_COLUMNS);
-  const col = cell % BOARD_COLUMNS;
-  const neighbors = [];
-  if (row > 0) neighbors.push(cell - BOARD_COLUMNS);
-  if (row + 1 < BOARD_ROWS) neighbors.push(cell + BOARD_COLUMNS);
-  if (col > 0) neighbors.push(cell - 1);
-  if (col + 1 < BOARD_COLUMNS) neighbors.push(cell + 1);
-  return neighbors;
-});
-
 function randomFromSeed(seed) {
   let state = 2166136261;
 
@@ -184,37 +173,18 @@ function addPiece(board, placement) {
   }
 }
 
-function findGemPairs(open, random) {
-  const openSet = new Set(open);
-  const rightMatches = new Map();
-  const left = open.filter(cell => (
-    (Math.floor(cell / BOARD_COLUMNS) + cell % BOARD_COLUMNS) % 2 === 0
-  ));
-
-  const neighbors = new Map(left.map(cell => [
-    cell,
-    shuffle(neighborsByCell[cell].filter(next => openSet.has(next)), random),
-  ]));
-
-  // A checkerboard split turns adjacent free cells into a bipartite matching.
-  function findMatch(cell, seen) {
-    for (const next of neighbors.get(cell)) {
-      if (seen.has(next)) continue;
-      seen.add(next);
-      if (!rightMatches.has(next) || findMatch(rightMatches.get(next), seen)) {
-        rightMatches.set(next, cell);
-        return true;
-      }
-    }
-    return false;
+function verticalStockingPairs(cells, random) {
+  const open = new Set(cells);
+  const pairs = [];
+  // Each column is a chain. Taking the first two free neighbors maximizes the pairs.
+  for (let cell = 0; cell + BOARD_COLUMNS < SIZE; cell++) {
+    const below = cell + BOARD_COLUMNS;
+    if (!open.has(cell) || !open.has(below)) continue;
+    pairs.push([cell, below]);
+    open.delete(cell);
+    open.delete(below);
   }
-
-  for (const cell of left) {
-    findMatch(cell, new Set());
-    if (rightMatches.size === GEM_COUNT) break;
-  }
-
-  return rightMatches.size === GEM_COUNT ? [...rightMatches] : null;
+  return pairs.length >= GEM_COUNT ? shuffle(pairs, random).slice(0, GEM_COUNT) : null;
 }
 
 function tryBoard(seed, inventory, random) {
@@ -233,21 +203,18 @@ function tryBoard(seed, inventory, random) {
   }
 
   const open = shuffle(board.cells.flatMap((value, cell) => value === -1 ? [cell] : []), random);
-  const gemPairs = findGemPairs(open, random);
-  if (!gemPairs) return null;
+  const stockingPairs = verticalStockingPairs(open, random);
+  if (!stockingPairs) return null;
 
-  for (const pair of gemPairs) {
-    const [first, second] = pair.sort((a, b) => a - b);
-    const horizontal = second - first === 1;
-    const facing = randomIndex(2, random) * 180;
+  for (const [first, below] of stockingPairs) {
     addPiece(board, {
       type: 'gem',
-      cells: pair,
-      rotation: horizontal ? facing : facing + 90,
+      cells: [first, below],
+      rotation: 0,
       row: Math.floor(first / BOARD_COLUMNS),
       col: first % BOARD_COLUMNS,
-      width: horizontal ? 2 : 1,
-      height: horizontal ? 1 : 2,
+      width: 1,
+      height: 2,
     });
   }
 
@@ -270,7 +237,10 @@ export function makeBoard(seed = Math.floor(Math.random() * 0x100000000).toStrin
 
   // Bound retries so even an unlucky seed has a playable board.
   const reserveRandom = randomFromSeed('reserve-board');
-  const reserveBoard = tryBoard(seed, randomInventory(reserveRandom), reserveRandom);
-  if (!reserveBoard) throw new Error('Could not generate a complete treasure board.');
-  return reserveBoard;
+  const reserveInventory = randomInventory(reserveRandom);
+  for (let attempt = 0; attempt < 256; attempt++) {
+    const board = tryBoard(seed, reserveInventory, reserveRandom);
+    if (board) return board;
+  }
+  throw new Error('Could not generate a complete treasure board.');
 }

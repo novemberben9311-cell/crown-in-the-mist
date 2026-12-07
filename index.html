@@ -4,15 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f1f4ef">
-  <title>雪夜寻踪</title>
+  <title>Where is Santa?</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="./styles.css?v=5">
+  <link rel="stylesheet" href="./styles.css?v=6">
 </head>
 <body>
   <header class="site-header">
     <div class="brand">
       <span class="brand-icon" aria-hidden="true">❄</span>
-      <div class="brand-text"><h1>雪夜寻踪</h1><span>SANTA IN THE SNOW</span></div>
+      <div class="brand-text"><h1>Where is Santa?</h1><span>圣诞老人在哪</span></div>
     </div>
     <div class="header-actions">
       <button class="button button-secondary" id="rules" type="button" aria-haspopup="dialog" aria-controls="how-to">玩法</button>
@@ -53,9 +53,9 @@
         </div>
         <div class="activity" id="activity" role="status"></div>
         <div class="inventory" aria-label="地图物品和空地配额">
-          <div class="inventory-row"><span class="material"><i class="material-icon copper"></i><span>铜 <small>雪橇货箱、圣诞松枝</small></span></span><span class="count">9 件</span></div>
-          <div class="inventory-row"><span class="material"><i class="material-icon silver"></i><span>银 <small>拐杖糖、蝴蝶结铃铛、礼盒</small></span></span><span class="count">9 件</span></div>
-          <div class="inventory-row"><span class="material"><i class="material-icon gold"></i><span>金 <small>圣诞袜</small></span></span><span class="count">8 件</span></div>
+          <div class="inventory-row"><span class="material"><span>圣诞箱 ＋ 圣诞树</span></span><span class="count">9 件</span></div>
+          <div class="inventory-row"><span class="material"><span>拐杖糖 ＋ 蝴蝶结铃铛 ＋ 礼盒</span></span><span class="count">9 件</span></div>
+          <div class="inventory-row"><span class="material"><span>圣诞袜</span></span><span class="count">8 件</span></div>
           <div class="inventory-row empty-row"><span class="material"><i class="material-icon empty" aria-hidden="true"></i><span>空地</span></span><span class="count"><span id="empty-count">6</span> 格</span></div>
         </div>
       </section>
@@ -77,8 +77,8 @@
       <button class="button button-secondary close-dialog" id="rules-top-close" type="button" autofocus>返回地图</button>
     </header>
     <div class="dialog-body" id="rules-body" tabindex="0">
-      <p>新地图会在中央（第 3–10 行、C–H 列）免费揭开 3 个互不相邻的格子，各露出一件铜或银物品的碎片。之后每次挖掘揭开一格，找齐 8 个圣诞老人头像就通关。</p>
-      <p>棋盘旁的占格图展示了每种物品的形状，摆放时可以旋转。用标记记下你推断被物品占用的格子，标记不会消耗挖掘次数。</p>
+      <p>新地图会在中央（第 3–10 行、C–H 列）免费揭开 3 个互不相邻的格子，各露出一件圣诞箱、圣诞树、拐杖糖、铃铛或礼盒的一角。之后每次挖掘揭开一格，找齐 8 个圣诞老人头像就通关。</p>
+      <p>棋盘旁的占格图展示了每种物品的形状。圣诞树和圣诞袜始终竖着摆，部分物品可以旋转。用标记记下你推断被物品占用的格子，标记不会消耗挖掘次数。</p>
       <p>另外有 6 个空格。用方向键移动焦点，按回车或空格操作。</p>
     </div>
     <footer class="dialog-actions">
@@ -86,6 +86,6 @@
     </footer>
   </dialog>
 
-  <script type="module" src="./game.js?v=5"></script>
+  <script type="module" src="./game.js?v=6"></script>
 </body>
 </html>
