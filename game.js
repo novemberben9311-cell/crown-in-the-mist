@@ -1,5 +1,5 @@
 import { BOARD_COLUMNS as COLS, BOARD_ROWS as ROWS, SHAPES, makeBoard, selectOpeningClues } from './board.js?v=7';
-import { paintPiece } from './art.js?v=7';
+import { paintPiece } from './art.js?v=8';
 
 const SIZE = ROWS * COLS;
 const TARGET = 8;

@@ -424,10 +424,13 @@ const paintDecoration = (() => {
     ctx.restore();
   }
 
-  function bauble(ctx, x, y, radius, gold) {
-    const colors = gold
-      ? ['#fff4b0', '#efb650', '#9e5d30']
-      : ['#ffd3a7', '#da4349', '#862b37'];
+  function bauble(ctx, x, y, radius, tone) {
+    const palettes = {
+      gold: ['#fff4b0', '#efb650', '#9e5d30'],
+      red: ['#ffd3a7', '#da4349', '#862b37'],
+      blue: ['#c4f8ff', '#45a5c7', '#235472'],
+    };
+    const colors = palettes[tone];
     const fill = ctx.createRadialGradient(x - radius * 0.28, y - radius * 0.36, 0, x, y, radius * 1.13);
     for (const [index, color] of colors.entries()) fill.addColorStop(index / (colors.length - 1), color);
     const cap = radius * 0.38;
@@ -435,85 +438,110 @@ const paintDecoration = (() => {
     ctx.moveTo(x, y - radius * 0.85);
     ctx.bezierCurveTo(x - cap, y - radius * 1.58, x + cap, y - radius * 1.58, x, y - radius * 0.85);
     stroke(ctx, '#dca950', 0.022);
-    oval(ctx, x, y, radius, radius * 0.98, fill, gold ? '#6d4a29' : '#6b2934', 0.035);
+    oval(ctx, x, y, radius, radius * 0.98, fill, '#332c29', 0.035);
     ctx.beginPath();
     ctx.rect(x - cap, y - radius * 1.17, cap * 2, radius * 0.28);
     finish(ctx, '#eac26d', '#855d3e', 0.016);
     oval(ctx, x - radius * 0.31, y - radius * 0.39, radius * 0.2, radius * 0.12, '#fff0cc');
     ctx.beginPath();
     ctx.arc(x, y, radius * 0.73, 0.20, 1.23);
-    stroke(ctx, gold ? '#ffd985' : '#ef7a6e', 0.018);
+    stroke(ctx, colors[1], 0.018);
   }
 
   function christmasTree(ctx) {
     ctx.save();
     ctx.scale(100 / 3, 100 / 3);
 
-    // The original quiver's closed end occupied the upper-right cell.
+    // The short trunk stays in the original quiver's upper-right cell.
     ctx.beginPath();
-    ctx.moveTo(2.04, .88);
-    ctx.lineTo(2.60, .23);
-    ctx.quadraticCurveTo(2.85, .28, 2.92, .53);
-    ctx.lineTo(2.38, .98);
+    ctx.moveTo(2.19, .78);
+    ctx.lineTo(2.10, .18);
+    ctx.quadraticCurveTo(2.09, .09, 2.21, .08);
+    ctx.lineTo(2.54, .08);
+    ctx.quadraticCurveTo(2.66, .08, 2.64, .19);
+    ctx.lineTo(2.52, .77);
     ctx.closePath();
-    finish(ctx, gradient(ctx, 2.22, .61, 2.83, .91, ['#e1a86d', '#a56842', '#6e4932']), '#553625', .044);
-    oval(ctx, 2.76, .39, .18, .158, '#e2b782', '#795032', .031);
-    oval(ctx, 2.76, .39, .098, .079, '#d69b65', '#a37049', .019);
+    finish(ctx, gradient(ctx, 2.1, .23, 2.65, .42, ['#593b29', '#9e7145', '#674332']), '#342d24', .051);
     ctx.beginPath();
-    ctx.moveTo(2.45, .57);
-    ctx.lineTo(2.21, .81);
-    stroke(ctx, '#f1bb85', .042);
+    ctx.moveTo(2.25, .18);
+    ctx.quadraticCurveTo(2.24, .35, 2.31, .57);
+    stroke(ctx, '#c09864', .047);
 
-    // Broad lower branches reach both far ends of the original staircase.
+    // Three tapered boughs shift right as they descend along the tile mask.
     ctx.beginPath();
-    ctx.moveTo(1.16, 1.83);
-    ctx.quadraticCurveTo(1.27, 1.61, 1.21, 1.33);
-    ctx.lineTo(1.45, 1.44);
-    ctx.quadraticCurveTo(1.49, 1.22, 1.43, .97);
-    ctx.lineTo(1.58, 1.07);
-    ctx.quadraticCurveTo(1.26, .83, 1.02, .91);
-    ctx.lineTo(1.04, .76);
-    ctx.quadraticCurveTo(.61, .84, .12, .60);
-    ctx.quadraticCurveTo(.58, .36, 1.13, .42);
-    ctx.quadraticCurveTo(1.64, .46, 2.26, .81);
-    ctx.quadraticCurveTo(2.63, 1.10, 2.66, 1.65);
-    ctx.quadraticCurveTo(2.93, 2.33, 2.73, 2.90);
-    ctx.quadraticCurveTo(2.43, 2.62, 2.39, 2.21);
-    ctx.lineTo(2.26, 2.44);
-    ctx.quadraticCurveTo(2.12, 2.13, 2.13, 1.88);
-    ctx.lineTo(1.98, 1.99);
-    ctx.quadraticCurveTo(1.90, 1.79, 1.92, 1.70);
-    ctx.lineTo(1.77, 1.84);
-    ctx.quadraticCurveTo(1.75, 1.70, 1.77, 1.57);
-    ctx.quadraticCurveTo(1.50, 1.78, 1.16, 1.83);
+    ctx.moveTo(2.59, 1.90);
+    ctx.bezierCurveTo(2.02, 1.75, 1.69, 1.19, 1.15, .97);
+    ctx.bezierCurveTo(.77, .91, .35, 1.00, .12, .84);
+    ctx.quadraticCurveTo(.06, .78, .17, .73);
+    ctx.quadraticCurveTo(.40, .61, .69, .73);
+    ctx.quadraticCurveTo(.60, .53, .86, .56);
+    ctx.quadraticCurveTo(1.08, .59, 1.31, .71);
+    ctx.quadraticCurveTo(1.16, .48, 1.44, .52);
+    ctx.quadraticCurveTo(1.67, .55, 1.84, .68);
+    ctx.quadraticCurveTo(1.77, .43, 2.10, .55);
+    ctx.quadraticCurveTo(2.23, .47, 2.43, .59);
+    ctx.quadraticCurveTo(2.65, .48, 2.73, .67);
+    ctx.quadraticCurveTo(2.86, .58, 2.90, .73);
+    ctx.bezierCurveTo(2.83, 1.13, 2.69, 1.64, 2.59, 1.90);
     ctx.closePath();
-    finish(ctx, gradient(ctx, 1.31, 1.84, 2.45, .63, ['#78aa72', '#448958', '#2a684c', '#184739']), '#173e34', .047);
-    ctx.save();
-    ctx.clip();
-    for (const points of [
-      [[.32, .55], [1.14, .76], [1.72, .57]],
-      [[1.55, 1.29], [2.18, 1.34], [2.34, .91]],
-      [[2.14, 1.76], [2.60, 1.85], [2.57, 1.43]],
-      [[2.38, 2.27], [2.66, 2.47], [2.78, 2.30]],
+    finish(ctx, gradient(ctx, .45, .61, 2.73, 1.79, ['#4d9860', '#27754a', '#1d523e']), '#253c2c', .048);
+
+    ctx.beginPath();
+    ctx.moveTo(2.63, 2.47);
+    ctx.bezierCurveTo(2.21, 2.27, 2.03, 1.85, 1.72, 1.64);
+    ctx.quadraticCurveTo(1.31, 1.60, 1.08, 1.41);
+    ctx.quadraticCurveTo(1.04, 1.30, 1.32, 1.27);
+    ctx.quadraticCurveTo(1.51, 1.24, 1.69, 1.37);
+    ctx.quadraticCurveTo(1.54, 1.16, 1.82, 1.17);
+    ctx.quadraticCurveTo(2.00, 1.17, 2.17, 1.30);
+    ctx.quadraticCurveTo(2.13, 1.09, 2.39, 1.20);
+    ctx.quadraticCurveTo(2.49, 1.11, 2.65, 1.27);
+    ctx.quadraticCurveTo(2.86, 1.15, 2.90, 1.33);
+    ctx.bezierCurveTo(2.69, 1.78, 2.81, 2.15, 2.63, 2.47);
+    ctx.closePath();
+    finish(ctx, gradient(ctx, 1.28, 1.26, 2.71, 2.41, ['#4b935b', '#2e784c', '#1d543e']), '#253c2c', .047);
+
+    ctx.beginPath();
+    ctx.moveTo(2.59, 2.73);
+    ctx.quadraticCurveTo(2.48, 2.49, 2.28, 2.37);
+    ctx.quadraticCurveTo(2.08, 2.27, 2.07, 2.14);
+    ctx.quadraticCurveTo(2.18, 2.00, 2.42, 2.14);
+    ctx.quadraticCurveTo(2.38, 1.94, 2.60, 2.07);
+    ctx.quadraticCurveTo(2.74, 1.96, 2.91, 2.11);
+    ctx.quadraticCurveTo(2.71, 2.36, 2.59, 2.73);
+    ctx.closePath();
+    finish(ctx, gradient(ctx, 2.18, 2.02, 2.82, 2.62, ['#529e60', '#317f4f', '#246447']), '#253c2c', .044);
+
+    for (const [x, y, cx, cy, ex, ey] of [
+      [.42, .81, 1.33, .66, 2.73, .92],
+      [1.48, 1.43, 2.04, 1.39, 2.71, 1.75],
     ]) {
       ctx.beginPath();
-      ctx.moveTo(...points[0]);
-      ctx.quadraticCurveTo(...points[1], ...points[2]);
-      stroke(ctx, '#f2cd85', .043);
+      ctx.moveTo(x, y);
+      ctx.quadraticCurveTo(cx, cy, ex, ey);
+      stroke(ctx, '#7f3033', .087);
+      stroke(ctx, '#dc4b46', .057);
+      for (const t of [.19, .46, .73]) {
+        const u = 1 - t;
+        oval(ctx, u*u*x + 2*u*t*cx + t*t*ex, u*u*y + 2*u*t*cy + t*t*ey,
+          .021, .021, '#ffeac3');
+      }
     }
-    ctx.restore();
-    for (const [x, y, r, gold] of [
-      [.62, .62, .095, false], [1.27, .60, .10, true],
-      [1.75, 1.09, .115, false], [2.23, 1.45, .12, true], [2.65, 2.39, .11, false],
-    ]) bauble(ctx, x, y, r, gold);
+    for (const [x, y, r, tone] of [
+      [.81, .75, .102, 'red'], [1.40, .86, .104, 'blue'], [1.90, .79, .095, 'gold'],
+      [1.67, 1.45, .099, 'red'], [2.45, 1.72, .123, 'blue'],
+      [2.46, 2.25, .102, 'gold'], [2.69, 2.30, .092, 'red'],
+    ]) bauble(ctx, x, y, r, tone);
+
+    // The golden star is at the lowest point of the upside-down silhouette.
     ctx.beginPath();
     for (let n = 0; n < 10; n++) {
-      const angle = n * Math.PI / 5 - Math.PI / 2;
-      const radius = n % 2 === 0 ? .17 : .077;
-      ctx.lineTo(1.23 + Math.cos(angle) * radius, 1.81 + Math.sin(angle) * radius);
+      const angle = n * Math.PI / 5 + Math.PI / 2;
+      const radius = n % 2 === 0 ? .185 : .087;
+      ctx.lineTo(2.59 + Math.cos(angle) * radius, 2.75 + Math.sin(angle) * radius);
     }
     ctx.closePath();
-    finish(ctx, '#fbd782', '#956337', .025);
+    finish(ctx, gradient(ctx, 2.44, 2.67, 2.73, 2.85, ['#fff1a5', '#efbd56', '#ba783b']), '#614a2c', .034);
     ctx.restore();
   }
 

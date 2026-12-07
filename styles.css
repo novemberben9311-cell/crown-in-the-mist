@@ -822,10 +822,6 @@ summary:focus-visible {
   outline-offset: -1px;
 }
 
-.pattern[data-piece="bow"] .pattern-mask {
-  transform: rotate(180deg);
-}
-
 .pattern-mask i {
   background: repeating-linear-gradient(135deg, #f9fdfa 0 4px, #dceae7 4px 5px, #f9fdfa 5px 7px);
 }
