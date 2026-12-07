@@ -16,8 +16,8 @@
   --rule: #dbd1bd;
   --gold: #b79659;
   --pine: #1f332c;
-  --empty-ground: #355b54;
-  --empty-sign: #edf1d9;
+  --empty-ground: #edf1d9;
+  --empty-mark: #29493f;
   --display: "Noto Serif CJK SC", "Songti SC", SimSun, Georgia, serif;
   --body: "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif;
   --mono: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
@@ -409,25 +409,24 @@ summary:focus-visible {
 }
 
 .tile.is-open.is-empty {
-  border-color: #a8b9a8;
+  border-color: #8b9f87;
   background: var(--empty-ground);
 }
 
 .tile.is-empty::after,
 .material-icon.empty::after {
   content: "";
-  box-sizing: border-box;
   aspect-ratio: 1;
-  border: 1px solid var(--empty-sign);
-  border-radius: 50%;
-  background: linear-gradient(var(--empty-sign), var(--empty-sign)) center / 50% 2px no-repeat;
+  background:
+    linear-gradient(45deg, transparent 44%, var(--empty-mark) 44% 56%, transparent 56%),
+    linear-gradient(-45deg, transparent 44%, var(--empty-mark) 44% 56%, transparent 56%);
   pointer-events: none;
 }
 
 .tile.is-empty::after {
   position: absolute;
   inset: 50% auto auto 50%;
-  width: clamp(14px, 54%, 24px);
+  width: clamp(10px, 40%, 18px);
   transform: translate(-50%, -50%);
 }
 
@@ -665,13 +664,13 @@ summary:focus-visible {
 }
 
 .material-icon.empty {
-  border-color: #50736a;
+  border-color: #8b9f87;
+  border-radius: 1px;
   background: var(--empty-ground);
 }
 
 .material-icon.empty::after {
   width: 12px;
-  background-size: 50% 1px;
 }
 
 .count {
@@ -790,11 +789,13 @@ summary:focus-visible {
 .pattern {
   --footprint: #e2bf99;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   grid-template-rows: calc(3 * var(--pattern-cell)) auto;
   justify-items: center;
   align-items: center;
   gap: 5px;
   min-width: 0;
+  overflow: hidden;
   padding: 6px 3px;
   border: 1px solid var(--rule);
   border-radius: 7px;
@@ -808,9 +809,12 @@ summary:focus-visible {
   position: relative;
   isolation: isolate;
   display: grid;
-  grid-template-columns: repeat(var(--shape-width), var(--pattern-cell));
-  grid-template-rows: repeat(var(--shape-height, 1), var(--pattern-cell));
-  grid-auto-rows: var(--pattern-cell);
+  width: min(100%, calc(var(--shape-width) * var(--pattern-cell)));
+  min-width: 0;
+  aspect-ratio: var(--shape-width) / var(--shape-height);
+  grid-template-columns: repeat(var(--shape-width), minmax(0, 1fr));
+  grid-template-rows: repeat(var(--shape-height), minmax(0, 1fr));
+  overflow: hidden;
   outline: 1px solid #9e8b6c;
   outline-offset: -1px;
 }
@@ -840,6 +844,7 @@ summary:focus-visible {
 
 .pattern-art {
   z-index: 1;
+  display: block;
   width: 100%;
   height: 100%;
 }
@@ -850,7 +855,7 @@ summary:focus-visible {
   background-image:
     linear-gradient(to right, #63513870 1px, transparent 1px),
     linear-gradient(to bottom, #63513870 1px, transparent 1px);
-  background-size: var(--pattern-cell) var(--pattern-cell);
+  background-size: calc(100% / var(--shape-width)) calc(100% / var(--shape-height));
   box-shadow: inset -1px -1px #63513870;
 }
 
@@ -858,7 +863,9 @@ summary:focus-visible {
   display: grid;
   justify-items: center;
   gap: 3px;
+  max-width: 100%;
   font-weight: 650;
+  overflow-wrap: anywhere;
 }
 
 .pattern-label small {
