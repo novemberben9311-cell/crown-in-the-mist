@@ -1821,96 +1821,79 @@ const paintDecoration = (() => {
     ctx.save();
     ctx.scale(100 / 3, 100 / 3);
 
-    // The short trunk stays in the original quiver's upper-right cell.
+    // Set the stump under the sloping edge in the middle cell.
     ctx.beginPath();
-    ctx.moveTo(2.19, .78);
-    ctx.lineTo(2.10, .18);
-    ctx.quadraticCurveTo(2.09, .09, 2.21, .08);
-    ctx.lineTo(2.54, .08);
-    ctx.quadraticCurveTo(2.66, .08, 2.64, .19);
-    ctx.lineTo(2.52, .77);
+    ctx.moveTo(1.24, .93);
+    ctx.lineTo(1.64, 1.06);
+    ctx.lineTo(1.69, 1.80);
+    ctx.quadraticCurveTo(1.68, 1.88, 1.56, 1.91);
+    ctx.lineTo(1.24, 1.96);
+    ctx.quadraticCurveTo(1.13, 1.98, 1.14, 1.86);
     ctx.closePath();
-    finish(ctx, gradient(ctx, 2.1, .23, 2.65, .42, ['#593b29', '#9e7145', '#674332']), '#342d24', .051);
+    finish(ctx, gradient(ctx, 1.14, 1.48, 1.67, 1.60, ['#593a28', '#a17448', '#654331']), '#352d24', .047);
     ctx.beginPath();
-    ctx.moveTo(2.25, .18);
-    ctx.quadraticCurveTo(2.24, .35, 2.31, .57);
-    stroke(ctx, '#c09864', .047);
+    ctx.moveTo(1.33, 1.24);
+    ctx.quadraticCurveTo(1.26, 1.57, 1.28, 1.82);
+    stroke(ctx, '#c09864', .043);
+    ctx.beginPath();
+    ctx.moveTo(1.28, 1.88);
+    ctx.quadraticCurveTo(1.49, 1.86, 1.60, 1.81);
+    stroke(ctx, '#835735', .034);
 
-    // Three tapered boughs shift right as they descend along the tile mask.
+    // One hanging bauble carries the tree into the sixth cell of the bow mask.
     ctx.beginPath();
-    ctx.moveTo(2.59, 1.90);
-    ctx.bezierCurveTo(2.02, 1.75, 1.69, 1.19, 1.15, .97);
-    ctx.bezierCurveTo(.77, .91, .35, 1.00, .12, .84);
-    ctx.quadraticCurveTo(.06, .78, .17, .73);
-    ctx.quadraticCurveTo(.40, .61, .69, .73);
-    ctx.quadraticCurveTo(.60, .53, .86, .56);
-    ctx.quadraticCurveTo(1.08, .59, 1.31, .71);
-    ctx.quadraticCurveTo(1.16, .48, 1.44, .52);
-    ctx.quadraticCurveTo(1.67, .55, 1.84, .68);
-    ctx.quadraticCurveTo(1.77, .43, 2.10, .55);
-    ctx.quadraticCurveTo(2.23, .47, 2.43, .59);
-    ctx.quadraticCurveTo(2.65, .48, 2.73, .67);
-    ctx.quadraticCurveTo(2.86, .58, 2.90, .73);
-    ctx.bezierCurveTo(2.83, 1.13, 2.69, 1.64, 2.59, 1.90);
+    ctx.moveTo(2.66, 1.38);
+    ctx.quadraticCurveTo(2.58, 1.83, 2.62, 2.42);
+    stroke(ctx, '#e1c586', .041);
+    bauble(ctx, 2.62, 2.58, .212, 'gold');
+
+    // A single left-pointing triangular crown follows the sketched silhouette.
+    ctx.beginPath();
+    ctx.moveTo(.22, .48);
+    ctx.quadraticCurveTo(.66, .37, 1.20, .30);
+    ctx.lineTo(2.75, .12);
+    ctx.quadraticCurveTo(2.86, .11, 2.88, .22);
+    ctx.lineTo(2.91, 1.56);
+    ctx.quadraticCurveTo(2.90, 1.68, 2.77, 1.61);
+    ctx.quadraticCurveTo(1.98, 1.28, 1.27, .95);
+    ctx.quadraticCurveTo(.70, .69, .22, .55);
+    ctx.quadraticCurveTo(.16, .52, .22, .48);
     ctx.closePath();
-    finish(ctx, gradient(ctx, .45, .61, 2.73, 1.79, ['#4d9860', '#27754a', '#1d523e']), '#253c2c', .048);
+    finish(ctx, gradient(ctx, .39, .38, 2.87, 1.60, ['#629c60', '#337b53', '#21543f']), '#253c2c', .053);
 
+    ctx.save();
+    ctx.clip();
     ctx.beginPath();
-    ctx.moveTo(2.63, 2.47);
-    ctx.bezierCurveTo(2.21, 2.27, 2.03, 1.85, 1.72, 1.64);
-    ctx.quadraticCurveTo(1.31, 1.60, 1.08, 1.41);
-    ctx.quadraticCurveTo(1.04, 1.30, 1.32, 1.27);
-    ctx.quadraticCurveTo(1.51, 1.24, 1.69, 1.37);
-    ctx.quadraticCurveTo(1.54, 1.16, 1.82, 1.17);
-    ctx.quadraticCurveTo(2.00, 1.17, 2.17, 1.30);
-    ctx.quadraticCurveTo(2.13, 1.09, 2.39, 1.20);
-    ctx.quadraticCurveTo(2.49, 1.11, 2.65, 1.27);
-    ctx.quadraticCurveTo(2.86, 1.15, 2.90, 1.33);
-    ctx.bezierCurveTo(2.69, 1.78, 2.81, 2.15, 2.63, 2.47);
+    ctx.moveTo(.25, .49);
+    ctx.quadraticCurveTo(1.65, .29, 2.89, .15);
+    ctx.lineTo(2.90, .34);
+    ctx.quadraticCurveTo(1.52, .44, .25, .49);
     ctx.closePath();
-    finish(ctx, gradient(ctx, 1.28, 1.26, 2.71, 2.41, ['#4b935b', '#2e784c', '#1d543e']), '#253c2c', .047);
-
+    finish(ctx, '#80b67473');
     ctx.beginPath();
-    ctx.moveTo(2.59, 2.73);
-    ctx.quadraticCurveTo(2.48, 2.49, 2.28, 2.37);
-    ctx.quadraticCurveTo(2.08, 2.27, 2.07, 2.14);
-    ctx.quadraticCurveTo(2.18, 2.00, 2.42, 2.14);
-    ctx.quadraticCurveTo(2.38, 1.94, 2.60, 2.07);
-    ctx.quadraticCurveTo(2.74, 1.96, 2.91, 2.11);
-    ctx.quadraticCurveTo(2.71, 2.36, 2.59, 2.73);
-    ctx.closePath();
-    finish(ctx, gradient(ctx, 2.18, 2.02, 2.82, 2.62, ['#529e60', '#317f4f', '#246447']), '#253c2c', .044);
-
-    for (const [x, y, cx, cy, ex, ey] of [
-      [.42, .81, 1.33, .66, 2.73, .92],
-      [1.48, 1.43, 2.04, 1.39, 2.71, 1.75],
-    ]) {
-      ctx.beginPath();
-      ctx.moveTo(x, y);
-      ctx.quadraticCurveTo(cx, cy, ex, ey);
-      stroke(ctx, '#7f3033', .087);
-      stroke(ctx, '#dc4b46', .057);
-      for (const t of [.19, .46, .73]) {
-        const u = 1 - t;
-        oval(ctx, u*u*x + 2*u*t*cx + t*t*ex, u*u*y + 2*u*t*cy + t*t*ey,
-          .021, .021, '#ffeac3');
-      }
+    ctx.moveTo(.32, .55);
+    ctx.quadraticCurveTo(1.71, .60, 2.83, 1.08);
+    stroke(ctx, '#78353c', .093);
+    stroke(ctx, '#df5950', .059);
+    for (const [x, y] of [[.88,.59],[1.30,.66],[1.72,.76],[2.14,.88],[2.55,1.00]]) {
+      oval(ctx, x, y, .02, .02, '#ffe4b2');
     }
+    ctx.restore();
+
     for (const [x, y, r, tone] of [
-      [.81, .75, .102, 'red'], [1.40, .86, .104, 'blue'], [1.90, .79, .095, 'gold'],
-      [1.67, 1.45, .099, 'red'], [2.45, 1.72, .123, 'blue'],
-      [2.46, 2.25, .102, 'gold'], [2.69, 2.30, .092, 'red'],
+      [1.06, .50, .074, 'gold'], [1.60, .48, .105, 'red'],
+      [2.14, .56, .116, 'blue'], [2.65, .49, .130, 'gold'],
+      [2.58, 1.27, .115, 'red'],
     ]) bauble(ctx, x, y, r, tone);
 
-    // The golden star is at the lowest point of the upside-down silhouette.
     ctx.beginPath();
     for (let n = 0; n < 10; n++) {
-      const angle = n * Math.PI / 5 + Math.PI / 2;
-      const radius = n % 2 === 0 ? .185 : .087;
-      ctx.lineTo(2.59 + Math.cos(angle) * radius, 2.75 + Math.sin(angle) * radius);
+      const angle = n * Math.PI / 5 + Math.PI;
+      const radius = n % 2 === 0 ? .175 : .077;
+      ctx.lineTo(.26 + Math.cos(angle) * radius, .50 + Math.sin(angle) * radius);
     }
     ctx.closePath();
-    finish(ctx, gradient(ctx, 2.44, 2.67, 2.73, 2.85, ['#fff1a5', '#efbd56', '#ba783b']), '#614a2c', .034);
+    finish(ctx, gradient(ctx, .11, .41, .40, .59, ['#fff1a5', '#efbd56', '#ba783b']), '#614a2c', .033);
     ctx.restore();
   }
 
