@@ -447,52 +447,70 @@ const paintDecoration = (() => {
 
   function christmasTree(ctx) {
     ctx.save();
-    ctx.scale(100 / 3, 100 / 4);
-    ctx.beginPath();
-    ctx.moveTo(1.27, 2.68);
-    ctx.lineTo(1.78, 2.68);
-    ctx.lineTo(1.83, 3.79);
-    ctx.quadraticCurveTo(1.55, 3.94, 1.23, 3.81);
-    ctx.closePath();
-    finish(ctx, gradient(ctx, 1.22, 3.4, 1.83, 3.4, ['#683c28','#bc7c4d','#7f4932']), '#553625', .044);
-    ctx.beginPath();
-    ctx.moveTo(1.57, 3.0);
-    ctx.quadraticCurveTo(1.43, 3.27, 1.53, 3.65);
-    stroke(ctx, '#dc9c62', .055);
+    ctx.scale(100 / 3, 100 / 3);
 
+    // The original quiver's closed end occupied the upper-right cell.
     ctx.beginPath();
-    ctx.moveTo(1.50, .19);
-    ctx.quadraticCurveTo(1.62, .64, 1.94, 1.08);
-    ctx.lineTo(1.79, 1.06);
-    ctx.quadraticCurveTo(1.94, 1.49, 1.98, 1.98);
-    ctx.quadraticCurveTo(2.24, 2.42, 2.91, 2.78);
-    ctx.quadraticCurveTo(2.6, 2.96, 2.23, 2.83);
-    ctx.quadraticCurveTo(1.88, 3.03, 1.53, 2.91);
-    ctx.quadraticCurveTo(1.08, 3.03, .8, 2.84);
-    ctx.quadraticCurveTo(.45, 2.95, .09, 2.79);
-    ctx.quadraticCurveTo(.77, 2.42, 1.02, 1.98);
-    ctx.quadraticCurveTo(1.07, 1.52, 1.21, 1.07);
-    ctx.lineTo(1.06, 1.11);
-    ctx.quadraticCurveTo(1.38, .62, 1.50, .19);
+    ctx.moveTo(2.04, .88);
+    ctx.lineTo(2.60, .23);
+    ctx.quadraticCurveTo(2.85, .28, 2.92, .53);
+    ctx.lineTo(2.38, .98);
     ctx.closePath();
-    finish(ctx, gradient(ctx, .77, .55, 2.29, 2.81, ['#77a467', '#3e8455', '#25644a', '#174638']), '#173e34', .048);
+    finish(ctx, gradient(ctx, 2.22, .61, 2.83, .91, ['#e1a86d', '#a56842', '#6e4932']), '#553625', .044);
+    oval(ctx, 2.76, .39, .18, .158, '#e2b782', '#795032', .031);
+    oval(ctx, 2.76, .39, .098, .079, '#d69b65', '#a37049', .019);
+    ctx.beginPath();
+    ctx.moveTo(2.45, .57);
+    ctx.lineTo(2.21, .81);
+    stroke(ctx, '#f1bb85', .042);
+
+    // Broad lower branches reach both far ends of the original staircase.
+    ctx.beginPath();
+    ctx.moveTo(1.16, 1.83);
+    ctx.quadraticCurveTo(1.27, 1.61, 1.21, 1.33);
+    ctx.lineTo(1.45, 1.44);
+    ctx.quadraticCurveTo(1.49, 1.22, 1.43, .97);
+    ctx.lineTo(1.58, 1.07);
+    ctx.quadraticCurveTo(1.26, .83, 1.02, .91);
+    ctx.lineTo(1.04, .76);
+    ctx.quadraticCurveTo(.61, .84, .12, .60);
+    ctx.quadraticCurveTo(.58, .36, 1.13, .42);
+    ctx.quadraticCurveTo(1.64, .46, 2.26, .81);
+    ctx.quadraticCurveTo(2.63, 1.10, 2.66, 1.65);
+    ctx.quadraticCurveTo(2.93, 2.33, 2.73, 2.90);
+    ctx.quadraticCurveTo(2.43, 2.62, 2.39, 2.21);
+    ctx.lineTo(2.26, 2.44);
+    ctx.quadraticCurveTo(2.12, 2.13, 2.13, 1.88);
+    ctx.lineTo(1.98, 1.99);
+    ctx.quadraticCurveTo(1.90, 1.79, 1.92, 1.70);
+    ctx.lineTo(1.77, 1.84);
+    ctx.quadraticCurveTo(1.75, 1.70, 1.77, 1.57);
+    ctx.quadraticCurveTo(1.50, 1.78, 1.16, 1.83);
+    ctx.closePath();
+    finish(ctx, gradient(ctx, 1.31, 1.84, 2.45, .63, ['#78aa72', '#448958', '#2a684c', '#184739']), '#173e34', .047);
     ctx.save();
     ctx.clip();
-    for (const [left, right, depth] of [[1.26, 1.78, .78], [1.16, 1.9, 1.42], [.46, 2.55, 2.59]]) {
+    for (const points of [
+      [[.32, .55], [1.14, .76], [1.72, .57]],
+      [[1.55, 1.29], [2.18, 1.34], [2.34, .91]],
+      [[2.14, 1.76], [2.60, 1.85], [2.57, 1.43]],
+      [[2.38, 2.27], [2.66, 2.47], [2.78, 2.30]],
+    ]) {
       ctx.beginPath();
-      ctx.moveTo(left, depth);
-      ctx.quadraticCurveTo((left + right) / 2, depth + .29, right, depth - .1);
-      stroke(ctx, '#f6cc80', .045);
+      ctx.moveTo(...points[0]);
+      ctx.quadraticCurveTo(...points[1], ...points[2]);
+      stroke(ctx, '#f2cd85', .043);
     }
     ctx.restore();
-    for (const [x, y, r, gold] of [[1.39,.62,.075,true],[1.61,1.2,.11,false],[1.38,1.77,.12,true],[1.67,2.43,.15,false],[.71,2.63,.13,false],[2.29,2.64,.13,true]]) {
-      bauble(ctx, x, y, r, gold);
-    }
+    for (const [x, y, r, gold] of [
+      [.62, .62, .095, false], [1.27, .60, .10, true],
+      [1.75, 1.09, .115, false], [2.23, 1.45, .12, true], [2.65, 2.39, .11, false],
+    ]) bauble(ctx, x, y, r, gold);
     ctx.beginPath();
     for (let n = 0; n < 10; n++) {
       const angle = n * Math.PI / 5 - Math.PI / 2;
-      const radius = n % 2 === 0 ? .18 : .082;
-      ctx.lineTo(1.5 + Math.cos(angle) * radius, .24 + Math.sin(angle) * radius);
+      const radius = n % 2 === 0 ? .17 : .077;
+      ctx.lineTo(1.23 + Math.cos(angle) * radius, 1.81 + Math.sin(angle) * radius);
     }
     ctx.closePath();
     finish(ctx, '#fbd782', '#956337', .025);

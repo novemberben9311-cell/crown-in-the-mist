@@ -16,7 +16,7 @@ export const SHAPES = {
   anchor: ['###', '.#.'],
   die: ['##', '##'],
   chest: ['###', '###'],
-  bow: ['.#.', '.#.', '###', '.#.'],
+  bow: ['###', '.##', '..#'],
 };
 
 function rotateClockwise(tiles) {
@@ -25,7 +25,7 @@ function rotateClockwise(tiles) {
 
 function listPlacements(type) {
   const placements = [];
-  const turns = ['crown', 'die', 'gem', 'bow'].includes(type) ? 1 : 4;
+  const turns = ['crown', 'die', 'gem'].includes(type) ? 1 : 4;
   let tiles = SHAPES[type];
 
   for (let turn = 0; turn < turns; turn++) {

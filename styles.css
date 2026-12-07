@@ -793,7 +793,7 @@ summary:focus-visible {
   --footprint: #ecc8bc;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: calc(4 * var(--pattern-cell)) auto;
+  grid-template-rows: calc(3 * var(--pattern-cell)) auto;
   justify-items: center;
   align-items: center;
   gap: 5px;
@@ -820,6 +820,10 @@ summary:focus-visible {
   overflow: hidden;
   outline: 1px solid #829e93;
   outline-offset: -1px;
+}
+
+.pattern[data-piece="bow"] .pattern-mask {
+  transform: rotate(180deg);
 }
 
 .pattern-mask i {

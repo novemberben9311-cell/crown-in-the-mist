@@ -1,9 +1,9 @@
-import { BOARD_COLUMNS as COLS, BOARD_ROWS as ROWS, SHAPES, makeBoard, selectOpeningClues } from './board.js?v=6';
-import { paintPiece } from './art.js?v=6';
+import { BOARD_COLUMNS as COLS, BOARD_ROWS as ROWS, SHAPES, makeBoard, selectOpeningClues } from './board.js?v=7';
+import { paintPiece } from './art.js?v=7';
 
 const SIZE = ROWS * COLS;
 const TARGET = 8;
-const SAVE_KEY = 'mist-crown-v2';
+const SAVE_KEY = 'mist-crown-v3';
 
 const NAMES = {
   crown: '圣诞老人头像',
