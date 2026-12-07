@@ -7,6 +7,8 @@
   --rule: #dbd1bd;
   --gold: #b79659;
   --pine: #1f332c;
+  --empty-ground: #355b54;
+  --empty-sign: #edf1d9;
   --display: "Noto Serif CJK SC", "Songti SC", SimSun, Georgia, serif;
   --body: "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif;
   --mono: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
@@ -397,15 +399,27 @@ summary:focus-visible {
   cursor: default;
 }
 
-.tile.is-empty::after {
+.tile.is-open.is-empty {
+  border-color: #a8b9a8;
+  background: var(--empty-ground);
+}
+
+.tile.is-empty::after,
+.material-icon.empty::after {
   content: "";
+  box-sizing: border-box;
+  aspect-ratio: 1;
+  border: 1px solid var(--empty-sign);
+  border-radius: 50%;
+  background: linear-gradient(var(--empty-sign), var(--empty-sign)) center / 50% 2px no-repeat;
+  pointer-events: none;
+}
+
+.tile.is-empty::after {
   position: absolute;
   inset: 50% auto auto 50%;
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
+  width: clamp(14px, 54%, 24px);
   transform: translate(-50%, -50%);
-  background: #ebdcb058;
 }
 
 .tile.is-crown {
@@ -454,6 +468,7 @@ summary:focus-visible {
   position: relative;
   isolation: isolate;
   overflow: hidden;
+  width: 100%;
   min-height: 155px;
   aspect-ratio: 2.15;
   margin: 0;
@@ -501,6 +516,10 @@ summary:focus-visible {
   box-shadow: 0 8px 19px -15px #403b2c75;
 }
 
+.patterns-panel {
+  container-type: inline-size;
+}
+
 .status-heading {
   margin: 0 0 12px;
   color: #2a382e;
@@ -508,6 +527,11 @@ summary:focus-visible {
   font-size: 23px;
   line-height: 1.2;
   letter-spacing: .04em;
+}
+
+.patterns-panel .status-heading {
+  margin-bottom: 11px;
+  font-size: 19px;
 }
 
 .stats {
@@ -631,11 +655,26 @@ summary:focus-visible {
   background: #ead097;
 }
 
+.material-icon.empty {
+  border-color: #50736a;
+  background: var(--empty-ground);
+}
+
+.material-icon.empty::after {
+  width: 12px;
+  background-size: 50% 1px;
+}
+
 .count {
   flex: none;
   color: #6e6655;
   font: 12px/1.1 var(--mono);
   font-variant-numeric: tabular-nums;
+}
+
+.empty-row .count {
+  color: #345b52;
+  font-weight: 650;
 }
 
 .hint {
@@ -733,11 +772,10 @@ summary:focus-visible {
 }
 
 .patterns {
-  --pattern-cell: 32px;
+  --pattern-cell: 22px;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 9px;
-  margin-block: 14px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
 }
 
 .pattern {
@@ -746,13 +784,13 @@ summary:focus-visible {
   grid-template-rows: calc(3 * var(--pattern-cell)) auto;
   justify-items: center;
   align-items: center;
-  gap: 7px;
+  gap: 5px;
   min-width: 0;
-  padding: 9px 5px;
+  padding: 6px 3px;
   border: 1px solid var(--rule);
   border-radius: 7px;
   background: linear-gradient(150deg, #f7f1e4, #efe7d6);
-  font-size: 12px;
+  font-size: 11px;
   line-height: 1.35;
   text-align: center;
 }
@@ -849,20 +887,33 @@ summary:focus-visible {
   }
 }
 
+@media (min-width: 651px) {
+  @container (min-width: 317px) {
+    .patterns {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+}
+
+@media (min-width: 651px) and (max-width: 800px) {
+  .patterns {
+    --pattern-cell: 17px;
+    gap: 5px;
+  }
+
+  .pattern {
+    padding-inline: 2px;
+    font-size: 10px;
+  }
+}
+
 @media (max-width: 650px) {
   .dialog {
     --dialog-gutter: 16px;
   }
 
   .patterns {
-    --pattern-cell: clamp(20px, 6.8vw, 30px);
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 7px;
-  }
-
-  .pattern {
-    padding-inline: 3px;
-    font-size: 11px;
+    --pattern-cell: clamp(18px, 5.8vw, 23px);
   }
 
   .site-header {
@@ -916,7 +967,6 @@ summary:focus-visible {
   }
 
   .scene {
-    order: 1;
     aspect-ratio: 2.65;
     min-height: 127px;
   }
@@ -924,6 +974,14 @@ summary:focus-visible {
   .col-axis,
   .row-axis {
     font-size: 9px;
+  }
+}
+
+@media (min-width: 390px) and (max-width: 650px) {
+  .patterns {
+    --pattern-cell: clamp(20px, 5.4vw, 25px);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
   }
 }
 

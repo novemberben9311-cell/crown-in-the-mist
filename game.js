@@ -158,6 +158,7 @@ function start(saved) {
   crowns = [...revealed].filter((index) => itemAt(index) === 'crown').length;
   win = crowns === TARGET;
   lastHit = -1;
+  $('empty-count').textContent = board.cells.filter((cell) => cell === -1).length;
   setFocus(cellNodes.findIndex((_, index) => !revealed.has(index)));
   setMode('dig');
   $('map-id').textContent = '地块 ' + Number(board.seed).toString(36).toUpperCase().padStart(7, '0');

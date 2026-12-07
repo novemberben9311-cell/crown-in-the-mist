@@ -39,11 +39,7 @@
       <div class="map-footer"><span>点击揭开一格</span><span>右键可标记或取消标记</span></div>
     </section>
 
-    <aside class="sidebar" aria-label="探索进度和工具">
-      <figure class="scene">
-        <img src="./scene.webp" alt="" width="900" height="390">
-        <figcaption class="scene-label">薄暮观测站</figcaption>
-      </figure>
+    <aside class="sidebar" aria-label="探索进度、工具和占格图">
       <section class="dashboard" aria-labelledby="status-title">
         <h2 class="status-heading" id="status-title">探索记录</h2>
         <div class="stats">
@@ -56,13 +52,22 @@
           <button class="button" data-mode="mark" aria-pressed="false" type="button"><span aria-hidden="true">⚑</span> 标记</button>
         </div>
         <div class="activity" id="activity" role="status"></div>
-        <div class="inventory" aria-label="地图物品配额">
+        <div class="inventory" aria-label="地图物品和空地配额">
           <div class="inventory-row"><span class="material"><i class="material-icon copper"></i><span>铜 <small>宝箱、弓弩</small></span></span><span class="count">9 件</span></div>
           <div class="inventory-row"><span class="material"><i class="material-icon silver"></i><span>银 <small>钥匙、船锚、骰子</small></span></span><span class="count">9 件</span></div>
           <div class="inventory-row"><span class="material"><i class="material-icon gold"></i><span>金 <small>蓝宝石金饰</small></span></span><span class="count">8 件</span></div>
+          <div class="inventory-row empty-row"><span class="material"><i class="material-icon empty" aria-hidden="true"></i><span>空地</span></span><span class="count"><span id="empty-count">6</span> 格</span></div>
         </div>
+      </section>
+      <section class="dashboard patterns-panel" aria-labelledby="patterns-title">
+        <h2 class="status-heading" id="patterns-title">物品占格图</h2>
+        <div class="patterns" id="patterns"></div>
         <p class="hint">沿着物品露出的一角推断轮廓。被物品占用的格子可以排除，剩下的才可能藏着皇冠。</p>
       </section>
+      <figure class="scene">
+        <img src="./scene.webp" alt="" width="900" height="390" loading="lazy">
+        <figcaption class="scene-label">薄暮观测站</figcaption>
+      </figure>
     </aside>
   </main>
 
@@ -73,8 +78,7 @@
     </header>
     <div class="dialog-body" id="rules-body" tabindex="0">
       <p>新地图会在中央（第 3–10 行、C–H 列）免费揭开 3 个互不相邻的格子，各露出一件铜或银物品的碎片。之后每次挖掘揭开一格，找齐 8 顶皇冠就通关。</p>
-      <p>下图把物品叠在占用的格子上，每种形状都可以旋转。用标记记下你推断被物品占用的格子，标记不会消耗挖掘次数。</p>
-      <div class="patterns" id="patterns"></div>
+      <p>棋盘旁的占格图展示了每种物品的形状，摆放时可以旋转。用标记记下你推断被物品占用的格子，标记不会消耗挖掘次数。</p>
       <p>另外有 6 个空格。用方向键移动焦点，按回车或空格操作。</p>
     </div>
     <footer class="dialog-actions">
