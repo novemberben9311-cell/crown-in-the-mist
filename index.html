@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ede6d6">
+  <title>雾境寻冠</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">
+      <span class="brand-icon" aria-hidden="true">✦</span>
+      <div class="brand-text"><h1>雾境寻冠</h1><span>CROWN IN THE MIST</span></div>
+    </div>
+    <div class="header-actions">
+      <button class="button button-secondary" id="rules" type="button" aria-haspopup="dialog" aria-controls="how-to">玩法</button>
+      <button class="button button-primary" id="new-map" type="button"><span aria-hidden="true">↻</span> 换张地图</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="map-panel" aria-labelledby="map-title">
+      <div class="map-heading">
+        <div><h2 id="map-title">挖掘区</h2><span class="map-id" id="map-id"></span></div>
+        <span class="map-state" id="map-state">探索中</span>
+      </div>
+      <div class="map-frame">
+        <div class="board-shell">
+          <div class="col-axis" id="columns" aria-hidden="true"></div>
+          <div class="row-axis" id="rows" aria-hidden="true"></div>
+          <div class="board" id="board" aria-label="12 行 10 列挖掘区">
+            <canvas id="artwork" aria-hidden="true"></canvas>
+            <div class="cells" id="cells"></div>
+          </div>
+        </div>
+      </div>
+      <div class="map-footer"><span>点击揭开一格</span><span>右键可标记或取消标记</span></div>
+    </section>
+
+    <aside class="sidebar" aria-label="探索进度和工具">
+      <figure class="scene">
+        <img src="./scene.webp" alt="" width="900" height="390">
+        <figcaption class="scene-label">薄暮观测站</figcaption>
+      </figure>
+      <section class="dashboard" aria-labelledby="status-title">
+        <h2 class="status-heading" id="status-title">探索记录</h2>
+        <div class="stats">
+          <div class="stat"><span class="stat-label">已找到皇冠</span><strong class="stat-value"><span id="crowns">0</span><small> / 8</small></strong></div>
+          <div class="stat"><span class="stat-label">挖掘次数</span><strong class="stat-value" id="digs">0</strong></div>
+        </div>
+        <div class="progress" id="progress" role="progressbar" aria-label="皇冠收集进度" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0"></div>
+        <div class="tools" role="group" aria-label="操作模式">
+          <button class="button active" data-mode="dig" aria-pressed="true" type="button"><span aria-hidden="true">⤓</span> 挖掘</button>
+          <button class="button" data-mode="mark" aria-pressed="false" type="button"><span aria-hidden="true">⚑</span> 标记</button>
+        </div>
+        <div class="activity" id="activity" role="status"></div>
+        <div class="inventory" aria-label="地图物品配额">
+          <div class="inventory-row"><span class="material"><i class="material-icon copper"></i><span>铜 <small>宝箱、弓弩</small></span></span><span class="count">9 件</span></div>
+          <div class="inventory-row"><span class="material"><i class="material-icon silver"></i><span>银 <small>钥匙、船锚、骰子</small></span></span><span class="count">9 件</span></div>
+          <div class="inventory-row"><span class="material"><i class="material-icon gold"></i><span>金 <small>蓝宝石金饰</small></span></span><span class="count">8 件</span></div>
+        </div>
+        <p class="hint">沿着物品露出的一角推断轮廓。被物品占用的格子可以排除，剩下的才可能藏着皇冠。</p>
+      </section>
+    </aside>
+  </main>
+
+  <dialog class="dialog" id="how-to" aria-labelledby="rules-title">
+    <header class="dialog-head">
+      <h2 id="rules-title">挖掘手记</h2>
+      <button class="button button-secondary close-dialog" id="rules-top-close" type="button" autofocus>返回地图</button>
+    </header>
+    <div class="dialog-body" id="rules-body" tabindex="0">
+      <p>新地图会在中央（第 3–10 行、C–H 列）免费揭开 3 个互不相邻的格子，各露出一件铜或银物品的碎片。之后每次挖掘揭开一格，找齐 8 顶皇冠就通关。</p>
+      <p>下图把物品叠在占用的格子上，每种形状都可以旋转。用标记记下你推断被物品占用的格子，标记不会消耗挖掘次数。</p>
+      <div class="patterns" id="patterns"></div>
+      <p>另外有 6 个空格。用方向键移动焦点，按回车或空格操作。</p>
+    </div>
+    <footer class="dialog-actions">
+      <button class="button button-primary" id="rules-return" type="button">回到地图</button>
+    </footer>
+  </dialog>
+
+  <script type="module" src="./game.js"></script>
+</body>
+</html>
