@@ -866,6 +866,33 @@ summary:focus-visible {
   box-shadow: inset -1px -1px #36565071;
 }
 
+/* Rotate the tree guide into the same six-diamond view as the sketch. */
+.pattern[data-piece="bow"] .pattern-mask {
+  transform: translateY(16.5%) rotate(-45deg) scale(.70);
+  outline: 0;
+}
+
+.pattern[data-piece="bow"] .pattern-mask i:not(.filled) {
+  background: transparent;
+}
+
+.pattern[data-piece="bow"] .pattern-mask .filled {
+  position: relative;
+}
+
+.pattern[data-piece="bow"] .pattern-mask .filled::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  pointer-events: none;
+  box-shadow: inset 0 0 0 1px #36565082;
+}
+
+.pattern[data-piece="bow"] .pattern-mask::after {
+  display: none;
+}
+
 .pattern-label {
   display: grid;
   justify-items: center;

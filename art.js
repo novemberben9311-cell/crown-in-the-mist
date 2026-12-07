@@ -448,83 +448,78 @@ const paintDecoration = (() => {
     stroke(ctx, colors[1], 0.018);
   }
 
+  function treeTier(ctx, top, bottom, width, greens) {
+    const shoulder = bottom - .1;
+    ctx.beginPath();
+    ctx.moveTo(0, top);
+    ctx.bezierCurveTo(width * .18, top + .2, width * .57, shoulder - .06, width, shoulder);
+    ctx.quadraticCurveTo(width * 1.05, shoulder + .08, width * .78, shoulder + .06);
+    ctx.quadraticCurveTo(width * .79, bottom + .065, width * .52, bottom - .014);
+    ctx.quadraticCurveTo(width * .40, bottom + .10, width * .22, bottom + .025);
+    ctx.quadraticCurveTo(0, bottom + .15, -width * .22, bottom + .025);
+    ctx.quadraticCurveTo(-width * .40, bottom + .10, -width * .52, bottom - .014);
+    ctx.quadraticCurveTo(-width * .79, bottom + .065, -width * .78, shoulder + .06);
+    ctx.quadraticCurveTo(-width * 1.05, shoulder + .08, -width, shoulder);
+    ctx.bezierCurveTo(-width * .57, shoulder - .06, -width * .18, top + .2, 0, top);
+    ctx.closePath();
+    finish(ctx, gradient(ctx, -width * .45, top, width * .73, bottom, greens), '#234334', .039);
+  }
+
   function christmasTree(ctx) {
     ctx.save();
     ctx.scale(100 / 3, 100 / 3);
+    // Map the upright drawing on the diamond grid back to the square board.
+    ctx.transform(1, 1, -1, 1, 2.5, .5);
 
-    // Set the stump under the sloping edge in the middle cell.
     ctx.beginPath();
-    ctx.moveTo(1.24, .93);
-    ctx.lineTo(1.64, 1.06);
-    ctx.lineTo(1.69, 1.80);
-    ctx.quadraticCurveTo(1.68, 1.88, 1.56, 1.91);
-    ctx.lineTo(1.24, 1.96);
-    ctx.quadraticCurveTo(1.13, 1.98, 1.14, 1.86);
+    ctx.moveTo(-.115, .89);
+    ctx.lineTo(.113, .89);
+    ctx.lineTo(.150, 1.34);
+    ctx.quadraticCurveTo(.154, 1.40, .085, 1.41);
+    ctx.lineTo(-.085, 1.41);
+    ctx.quadraticCurveTo(-.151, 1.40, -.147, 1.34);
     ctx.closePath();
-    finish(ctx, gradient(ctx, 1.14, 1.48, 1.67, 1.60, ['#593a28', '#a17448', '#654331']), '#352d24', .047);
+    finish(ctx, gradient(ctx, -.15, 1.01, .16, 1.29, ['#bb8c58', '#98643c', '#604432']), '#4e392c', .029);
     ctx.beginPath();
-    ctx.moveTo(1.33, 1.24);
-    ctx.quadraticCurveTo(1.26, 1.57, 1.28, 1.82);
-    stroke(ctx, '#c09864', .043);
-    ctx.beginPath();
-    ctx.moveTo(1.28, 1.88);
-    ctx.quadraticCurveTo(1.49, 1.86, 1.60, 1.81);
-    stroke(ctx, '#835735', .034);
+    ctx.moveTo(-.052, 1.07);
+    ctx.quadraticCurveTo(-.081, 1.21, -.066, 1.34);
+    stroke(ctx, '#d7ad73', .027);
 
-    // One hanging bauble carries the tree into the sixth cell of the bow mask.
-    ctx.beginPath();
-    ctx.moveTo(2.66, 1.38);
-    ctx.quadraticCurveTo(2.58, 1.83, 2.62, 2.42);
-    stroke(ctx, '#e1c586', .041);
-    bauble(ctx, 2.62, 2.58, .212, 'gold');
+    treeTier(ctx, .19, .965, 1.23, ['#6aa363', '#307651', '#214d3d']);
+    treeTier(ctx, -.02, .667, .89, ['#70a664', '#3c8858', '#26573d']);
+    treeTier(ctx, -.258, .299, .51, ['#83b16d', '#4c9560', '#2d674b']);
 
-    // A single left-pointing triangular crown follows the sketched silhouette.
-    ctx.beginPath();
-    ctx.moveTo(.22, .48);
-    ctx.quadraticCurveTo(.66, .37, 1.20, .30);
-    ctx.lineTo(2.75, .12);
-    ctx.quadraticCurveTo(2.86, .11, 2.88, .22);
-    ctx.lineTo(2.91, 1.56);
-    ctx.quadraticCurveTo(2.90, 1.68, 2.77, 1.61);
-    ctx.quadraticCurveTo(1.98, 1.28, 1.27, .95);
-    ctx.quadraticCurveTo(.70, .69, .22, .55);
-    ctx.quadraticCurveTo(.16, .52, .22, .48);
-    ctx.closePath();
-    finish(ctx, gradient(ctx, .39, .38, 2.87, 1.60, ['#629c60', '#337b53', '#21543f']), '#253c2c', .053);
-
-    ctx.save();
-    ctx.clip();
-    ctx.beginPath();
-    ctx.moveTo(.25, .49);
-    ctx.quadraticCurveTo(1.65, .29, 2.89, .15);
-    ctx.lineTo(2.90, .34);
-    ctx.quadraticCurveTo(1.52, .44, .25, .49);
-    ctx.closePath();
-    finish(ctx, '#80b67473');
-    ctx.beginPath();
-    ctx.moveTo(.32, .55);
-    ctx.quadraticCurveTo(1.71, .60, 2.83, 1.08);
-    stroke(ctx, '#78353c', .093);
-    stroke(ctx, '#df5950', .059);
-    for (const [x, y] of [[.88,.59],[1.30,.66],[1.72,.76],[2.14,.88],[2.55,1.00]]) {
-      oval(ctx, x, y, .02, .02, '#ffe4b2');
+    for (const [x, y, cx, cy, ex, ey] of [
+      [-.63, .50, -.05, .67, .50, .34],
+      [-.88, .72, -.12, 1.00, .84, .70],
+    ]) {
+      ctx.beginPath();
+      ctx.moveTo(x, y);
+      ctx.quadraticCurveTo(cx, cy, ex, ey);
+      stroke(ctx, '#822f38', .057);
+      stroke(ctx, '#e4534f', .035);
+      for (const t of [.20, .45, .70, .86]) {
+        const u = 1 - t;
+        oval(ctx, u*u*x + 2*u*t*cx + t*t*ex, u*u*y + 2*u*t*cy + t*t*ey,
+          .010, .010, '#ffe6b8');
+      }
     }
-    ctx.restore();
 
     for (const [x, y, r, tone] of [
-      [1.06, .50, .074, 'gold'], [1.60, .48, .105, 'red'],
-      [2.14, .56, .116, 'blue'], [2.65, .49, .130, 'gold'],
-      [2.58, 1.27, .115, 'red'],
+      [-.12, .10, .054, 'red'], [.20, .224, .047, 'gold'],
+      [-.42, .407, .061, 'blue'], [.38, .493, .065, 'red'],
+      [-.76, .832, .079, 'red'], [-.29, .731, .058, 'gold'],
+      [.19, .901, .069, 'red'], [.62, .803, .067, 'blue'], [.96, .885, .054, 'gold'],
     ]) bauble(ctx, x, y, r, tone);
 
     ctx.beginPath();
     for (let n = 0; n < 10; n++) {
-      const angle = n * Math.PI / 5 + Math.PI;
-      const radius = n % 2 === 0 ? .175 : .077;
-      ctx.lineTo(.26 + Math.cos(angle) * radius, .50 + Math.sin(angle) * radius);
+      const angle = n * Math.PI / 5 - Math.PI / 2;
+      const radius = n % 2 === 0 ? .156 : .071;
+      ctx.lineTo(Math.cos(angle) * radius, -.282 + Math.sin(angle) * radius);
     }
     ctx.closePath();
-    finish(ctx, gradient(ctx, .11, .41, .40, .59, ['#fff1a5', '#efbd56', '#ba783b']), '#614a2c', .033);
+    finish(ctx, gradient(ctx, -.12, -.402, .13, -.166, ['#fff1a5', '#efbd56', '#ba783b']), '#614a2c', .027);
     ctx.restore();
   }
 
