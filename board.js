@@ -25,7 +25,7 @@ function rotateClockwise(tiles) {
 
 function listPlacements(type) {
   const placements = [];
-  const turns = ['crown', 'die', 'gem'].includes(type) ? 1 : 4;
+  const turns = { crown: 1, die: 1, gem: 2 }[type] ?? 4;
   let tiles = SHAPES[type];
 
   for (let turn = 0; turn < turns; turn++) {
@@ -55,8 +55,9 @@ const placementsByType = Object.fromEntries(
   Object.keys(SHAPES).map(type => [type, listPlacements(type)]),
 );
 
-const cluePlacementsByType = Object.fromEntries(
-  CLUE_TYPES.map(type => {
+const multiCellTypes = [...CLUE_TYPES, 'gem'];
+const footprintsByType = Object.fromEntries(
+  multiCellTypes.map(type => {
     const byCell = Array.from({ length: SIZE }, () => []);
     const footprints = new Set();
     for (const { cells } of placementsByType[type]) {
@@ -85,7 +86,21 @@ function hasAmbiguousFootprint(clue, otherA, otherB) {
   return false;
 }
 
-function findClueTrio(candidates) {
+function keepsSingleCellsHidden(board, clues) {
+  const revealedPieces = new Set(clues.map(({ piece }) => piece));
+  const occupied = new Set(clues.flatMap(({ piece }) => piece.cells));
+  const remainingTypes = [...new Set(board.pieces
+    .filter(piece => piece.type !== 'crown' && !revealedPieces.has(piece))
+    .map(piece => piece.type))];
+
+  // Even if all three silhouettes are recognized, every other cell should
+  // still fit in at least one plausible placement of a remaining item.
+  return board.cells.every((_, cell) => occupied.has(cell) || remainingTypes.some(type => (
+    footprintsByType[type][cell].some(cells => cells.every(index => !occupied.has(index)))
+  )));
+}
+
+function findClueTrio(board, candidates) {
   for (let i = 0; i < candidates.length - 2; i++) {
     const a = candidates[i];
     for (let j = i + 1; j < candidates.length - 1; j++) {
@@ -95,31 +110,31 @@ function findClueTrio(candidates) {
         const c = candidates[k];
         if (separatedClues(a, c) && separatedClues(b, c) &&
             hasAmbiguousFootprint(a, b, c) && hasAmbiguousFootprint(b, a, c) &&
-            hasAmbiguousFootprint(c, a, b)) return [a.cell, b.cell, c.cell];
+            hasAmbiguousFootprint(c, a, b) &&
+            keepsSingleCellsHidden(board, [a, b, c])) return [a.cell, b.cell, c.cell];
       }
     }
   }
   return null;
 }
 
-export function selectOpeningClues(board, isSmallFragment) {
+export function selectOpeningClues(board, isEligibleFragment) {
   const candidates = [];
   for (const piece of board.pieces) {
-    const placementsByCell = cluePlacementsByType[piece.type];
-    if (!placementsByCell) continue;
+    if (!CLUE_TYPES.includes(piece.type)) continue;
     for (const cell of piece.cells) {
       const row = Math.floor(cell / BOARD_COLUMNS);
       const col = cell % BOARD_COLUMNS;
       if (row < CLUE_MARGIN || row >= BOARD_ROWS - CLUE_MARGIN ||
           col < CLUE_MARGIN || col >= BOARD_COLUMNS - CLUE_MARGIN) continue;
-      const placements = placementsByCell[cell];
+      const placements = footprintsByType[piece.type][cell];
       if (placements.length >= 2) candidates.push({ piece, cell, placements });
     }
   }
 
   shuffle(candidates, Math.random);
-  const smallFragments = candidates.filter(({ piece, cell }) => isSmallFragment(piece, cell));
-  return findClueTrio(smallFragments) ?? findClueTrio(candidates);
+  const visibleFragments = candidates.filter(({ piece, cell }) => isEligibleFragment(piece, cell));
+  return findClueTrio(board, visibleFragments);
 }
 
 const neighborsByCell = Array.from({ length: SIZE }, (_, cell) => {

@@ -1131,7 +1131,7 @@ summary:focus-visible {
       <button class="button button-secondary close-dialog" id="rules-top-close" type="button" autofocus>返回地图</button>
     </header>
     <div class="dialog-body" id="rules-body" tabindex="0">
-      <p>新地图会在中央（第 3–10 行、C–H 列）免费揭开 3 个互不相邻的格子，各露出一件圣诞箱、圣诞树、拐杖糖、铃铛或礼盒的一角。之后每次挖掘揭开一格，找齐 8 个圣诞老人头像就通关。</p>
+      <p>新地图会在中央（第 3–10 行、C–H 列）免费揭开 3 个错开的格子，各显示一件不同物品的一小部分。线索来自圣诞箱、圣诞树、拐杖糖、铃铛或礼盒。之后每次挖掘揭开一格，找齐 8 个圣诞老人头像就通关。</p>
       <p>棋盘旁的占格图展示了每种物品的形状。圣诞袜、拐杖糖、圣诞树和蝴蝶结铃铛的朝向是随机的，都可以横放或竖放。用标记记下你推断被物品占用的格子，标记不会消耗挖掘次数。</p>
       <p>另外有 6 个空格。用方向键移动焦点，按回车或空格操作。</p>
     </div>
@@ -1171,7 +1171,7 @@ function rotateClockwise(tiles) {
 
 function listPlacements(type) {
   const placements = [];
-  const turns = ['crown', 'die', 'gem'].includes(type) ? 1 : 4;
+  const turns = { crown: 1, die: 1, gem: 2 }[type] ?? 4;
   let tiles = SHAPES[type];
 
   for (let turn = 0; turn < turns; turn++) {
@@ -1201,8 +1201,9 @@ const placementsByType = Object.fromEntries(
   Object.keys(SHAPES).map(type => [type, listPlacements(type)]),
 );
 
-const cluePlacementsByType = Object.fromEntries(
-  CLUE_TYPES.map(type => {
+const multiCellTypes = [...CLUE_TYPES, 'gem'];
+const footprintsByType = Object.fromEntries(
+  multiCellTypes.map(type => {
     const byCell = Array.from({ length: SIZE }, () => []);
     const footprints = new Set();
     for (const { cells } of placementsByType[type]) {
@@ -1231,7 +1232,21 @@ function hasAmbiguousFootprint(clue, otherA, otherB) {
   return false;
 }
 
-function findClueTrio(candidates) {
+function keepsSingleCellsHidden(board, clues) {
+  const revealedPieces = new Set(clues.map(({ piece }) => piece));
+  const occupied = new Set(clues.flatMap(({ piece }) => piece.cells));
+  const remainingTypes = [...new Set(board.pieces
+    .filter(piece => piece.type !== 'crown' && !revealedPieces.has(piece))
+    .map(piece => piece.type))];
+
+  // Even if all three silhouettes are recognized, every other cell should
+  // still fit in at least one plausible placement of a remaining item.
+  return board.cells.every((_, cell) => occupied.has(cell) || remainingTypes.some(type => (
+    footprintsByType[type][cell].some(cells => cells.every(index => !occupied.has(index)))
+  )));
+}
+
+function findClueTrio(board, candidates) {
   for (let i = 0; i < candidates.length - 2; i++) {
     const a = candidates[i];
     for (let j = i + 1; j < candidates.length - 1; j++) {
@@ -1241,31 +1256,31 @@ function findClueTrio(candidates) {
         const c = candidates[k];
         if (separatedClues(a, c) && separatedClues(b, c) &&
             hasAmbiguousFootprint(a, b, c) && hasAmbiguousFootprint(b, a, c) &&
-            hasAmbiguousFootprint(c, a, b)) return [a.cell, b.cell, c.cell];
+            hasAmbiguousFootprint(c, a, b) &&
+            keepsSingleCellsHidden(board, [a, b, c])) return [a.cell, b.cell, c.cell];
       }
     }
   }
   return null;
 }
 
-function selectOpeningClues(board, isSmallFragment) {
+function selectOpeningClues(board, isEligibleFragment) {
   const candidates = [];
   for (const piece of board.pieces) {
-    const placementsByCell = cluePlacementsByType[piece.type];
-    if (!placementsByCell) continue;
+    if (!CLUE_TYPES.includes(piece.type)) continue;
     for (const cell of piece.cells) {
       const row = Math.floor(cell / BOARD_COLUMNS);
       const col = cell % BOARD_COLUMNS;
       if (row < CLUE_MARGIN || row >= BOARD_ROWS - CLUE_MARGIN ||
           col < CLUE_MARGIN || col >= BOARD_COLUMNS - CLUE_MARGIN) continue;
-      const placements = placementsByCell[cell];
+      const placements = footprintsByType[piece.type][cell];
       if (placements.length >= 2) candidates.push({ piece, cell, placements });
     }
   }
 
   shuffle(candidates, Math.random);
-  const smallFragments = candidates.filter(({ piece, cell }) => isSmallFragment(piece, cell));
-  return findClueTrio(smallFragments) ?? findClueTrio(candidates);
+  const visibleFragments = candidates.filter(({ piece, cell }) => isEligibleFragment(piece, cell));
+  return findClueTrio(board, visibleFragments);
 }
 
 const neighborsByCell = Array.from({ length: SIZE }, (_, cell) => {
@@ -2102,7 +2117,7 @@ function coordinate(index) {
   return String.fromCharCode(65 + index % COLS) + (Math.floor(index / COLS) + 1);
 }
 
-function isSmallFragment(piece, cell) {
+function isEligibleOpeningFragment(piece, cell) {
   const shape = SHAPES[piece.type];
   const width = shape[0].length;
   const height = shape.length;
@@ -2125,7 +2140,7 @@ function isSmallFragment(piece, cell) {
     coverageByFragment.set(key, visible / (side * side));
   }
   const coverage = coverageByFragment.get(key);
-  return coverage >= 0.07 && coverage <= 0.25;
+  return coverage >= 0.12 && coverage <= 0.55;
 }
 
 function start(saved) {
@@ -2136,7 +2151,7 @@ function start(saved) {
     let clues;
     do {
       board = makeBoard(crypto.getRandomValues(new Uint32Array(1))[0]);
-      clues = selectOpeningClues(board, isSmallFragment);
+      clues = selectOpeningClues(board, isEligibleOpeningFragment);
     } while (!clues);
     revealed = new Set(clues);
   }

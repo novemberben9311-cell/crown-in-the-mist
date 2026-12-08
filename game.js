@@ -1,4 +1,4 @@
-import { BOARD_COLUMNS as COLS, BOARD_ROWS as ROWS, SHAPES, makeBoard, selectOpeningClues } from './board.js?v=11';
+import { BOARD_COLUMNS as COLS, BOARD_ROWS as ROWS, SHAPES, makeBoard, selectOpeningClues } from './board.js?v=12';
 import { paintPiece } from './art.js?v=10';
 
 const SIZE = ROWS * COLS;
@@ -117,7 +117,7 @@ function coordinate(index) {
   return String.fromCharCode(65 + index % COLS) + (Math.floor(index / COLS) + 1);
 }
 
-function isSmallFragment(piece, cell) {
+function isEligibleOpeningFragment(piece, cell) {
   const shape = SHAPES[piece.type];
   const width = shape[0].length;
   const height = shape.length;
@@ -140,7 +140,7 @@ function isSmallFragment(piece, cell) {
     coverageByFragment.set(key, visible / (side * side));
   }
   const coverage = coverageByFragment.get(key);
-  return coverage >= 0.07 && coverage <= 0.25;
+  return coverage >= 0.12 && coverage <= 0.55;
 }
 
 function start(saved) {
@@ -151,7 +151,7 @@ function start(saved) {
     let clues;
     do {
       board = makeBoard(crypto.getRandomValues(new Uint32Array(1))[0]);
-      clues = selectOpeningClues(board, isSmallFragment);
+      clues = selectOpeningClues(board, isEligibleOpeningFragment);
     } while (!clues);
     revealed = new Set(clues);
   }
