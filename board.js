@@ -122,6 +122,17 @@ export function selectOpeningClues(board, isSmallFragment) {
   return findClueTrio(smallFragments) ?? findClueTrio(candidates);
 }
 
+const neighborsByCell = Array.from({ length: SIZE }, (_, cell) => {
+  const row = Math.floor(cell / BOARD_COLUMNS);
+  const col = cell % BOARD_COLUMNS;
+  const neighbors = [];
+  if (row > 0) neighbors.push(cell - BOARD_COLUMNS);
+  if (row + 1 < BOARD_ROWS) neighbors.push(cell + BOARD_COLUMNS);
+  if (col > 0) neighbors.push(cell - 1);
+  if (col + 1 < BOARD_COLUMNS) neighbors.push(cell + 1);
+  return neighbors;
+});
+
 function randomFromSeed(seed) {
   let state = 2166136261;
 
@@ -187,8 +198,41 @@ function verticalStockingPairs(cells, random) {
   return pairs.length >= GEM_COUNT ? shuffle(pairs, random).slice(0, GEM_COUNT) : null;
 }
 
-function tryBoard(seed, inventory, random) {
-  const board = { seed, cells: Array(SIZE).fill(-1), pieces: [] };
+function findStockingPairs(open, random) {
+  const openSet = new Set(open);
+  const rightMatches = new Map();
+  const left = open.filter(cell => (
+    (Math.floor(cell / BOARD_COLUMNS) + cell % BOARD_COLUMNS) % 2 === 0
+  ));
+
+  const neighbors = new Map(left.map(cell => [
+    cell,
+    shuffle(neighborsByCell[cell].filter(next => openSet.has(next)), random),
+  ]));
+
+  // A checkerboard split turns adjacent free cells into a bipartite matching.
+  function findMatch(cell, seen) {
+    for (const next of neighbors.get(cell)) {
+      if (seen.has(next)) continue;
+      seen.add(next);
+      if (!rightMatches.has(next) || findMatch(rightMatches.get(next), seen)) {
+        rightMatches.set(next, cell);
+        return true;
+      }
+    }
+    return false;
+  }
+
+  for (const cell of left) {
+    findMatch(cell, new Set());
+    if (rightMatches.size === GEM_COUNT) break;
+  }
+
+  return rightMatches.size === GEM_COUNT ? [...rightMatches] : null;
+}
+
+function tryBoard(seed, inventory, random, verticalStockings) {
+  const board = { seed, verticalStockings, cells: Array(SIZE).fill(-1), pieces: [] };
   const types = [
     ...shuffle([...inventory.copper], random),
     ...shuffle([...inventory.silver], random),
@@ -203,18 +247,23 @@ function tryBoard(seed, inventory, random) {
   }
 
   const open = shuffle(board.cells.flatMap((value, cell) => value === -1 ? [cell] : []), random);
-  const stockingPairs = verticalStockingPairs(open, random);
+  const stockingPairs = verticalStockings
+    ? verticalStockingPairs(open, random)
+    : findStockingPairs(open, random);
   if (!stockingPairs) return null;
 
-  for (const [first, below] of stockingPairs) {
+  for (const pair of stockingPairs) {
+    const [first, second] = pair.sort((a, b) => a - b);
+    const horizontal = second - first === 1;
+    const facing = verticalStockings ? 0 : randomIndex(2, random) * 180;
     addPiece(board, {
       type: 'gem',
-      cells: [first, below],
-      rotation: 0,
+      cells: pair,
+      rotation: facing + (horizontal ? 90 : 0),
       row: Math.floor(first / BOARD_COLUMNS),
       col: first % BOARD_COLUMNS,
-      width: 1,
-      height: 2,
+      width: horizontal ? 2 : 1,
+      height: horizontal ? 1 : 2,
     });
   }
 
@@ -226,12 +275,12 @@ function tryBoard(seed, inventory, random) {
   return board;
 }
 
-export function makeBoard(seed = Math.floor(Math.random() * 0x100000000).toString(36)) {
+export function makeBoard(seed = Math.floor(Math.random() * 0x100000000).toString(36), { verticalStockings = false } = {}) {
   const random = randomFromSeed(seed);
   const inventory = randomInventory(random);
 
   for (let attempt = 0; attempt < 64; attempt++) {
-    const board = tryBoard(seed, inventory, random);
+    const board = tryBoard(seed, inventory, random, verticalStockings);
     if (board) return board;
   }
 
@@ -239,7 +288,7 @@ export function makeBoard(seed = Math.floor(Math.random() * 0x100000000).toStrin
   const reserveRandom = randomFromSeed('reserve-board');
   const reserveInventory = randomInventory(reserveRandom);
   for (let attempt = 0; attempt < 256; attempt++) {
-    const board = tryBoard(seed, reserveInventory, reserveRandom);
+    const board = tryBoard(seed, reserveInventory, reserveRandom, verticalStockings);
     if (board) return board;
   }
   throw new Error('Could not generate a complete treasure board.');

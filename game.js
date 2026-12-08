@@ -1,9 +1,10 @@
-import { BOARD_COLUMNS as COLS, BOARD_ROWS as ROWS, SHAPES, makeBoard, selectOpeningClues } from './board.js?v=7';
+import { BOARD_COLUMNS as COLS, BOARD_ROWS as ROWS, SHAPES, makeBoard, selectOpeningClues } from './board.js?v=11';
 import { paintPiece } from './art.js?v=10';
 
 const SIZE = ROWS * COLS;
 const TARGET = 8;
-const SAVE_KEY = 'mist-crown-v3';
+const SAVE_KEY = 'mist-crown-v4';
+const LEGACY_SAVE_KEY = 'mist-crown-v3';
 
 const NAMES = {
   crown: '圣诞老人头像',
@@ -101,6 +102,7 @@ for (const [type, shape] of Object.entries(SHAPES)) {
   label.textContent = NAMES[type];
   const count = document.createElement('small');
   count.textContent = shape.join('').replaceAll('.', '').length + ' 格';
+  if (type === 'gem') count.textContent += ' · 横或竖';
   label.append(count);
   card.dataset.piece = type;
   card.append(diagram, label);
@@ -143,7 +145,7 @@ function isSmallFragment(piece, cell) {
 
 function start(saved) {
   if (saved) {
-    board = makeBoard(saved.seed);
+    board = makeBoard(saved.seed, { verticalStockings: saved.verticalStockings ?? true });
     revealed = new Set(saved.revealed);
   } else {
     let clues;
@@ -171,7 +173,7 @@ function start(saved) {
 
 function load() {
   try {
-    const data = JSON.parse(localStorage.getItem(SAVE_KEY));
+    const data = JSON.parse(localStorage.getItem(SAVE_KEY) ?? localStorage.getItem(LEGACY_SAVE_KEY));
     const indices = (list) => Array.isArray(list) && list.every((i) => Number.isInteger(i) && i >= 0 && i < SIZE);
     if (data && Number.isInteger(data.seed) && data.seed >= 0 && data.seed <= 0xffffffff &&
       indices(data.revealed) && indices(data.marks) && Number.isInteger(data.digs) &&
@@ -186,6 +188,7 @@ function save() {
   try {
     localStorage.setItem(SAVE_KEY, JSON.stringify({
       seed: board.seed, revealed: [...revealed], marks: [...marks], digs,
+      verticalStockings: board.verticalStockings,
     }));
   } catch {
     // The current game works without storage.
