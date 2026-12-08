@@ -102,7 +102,7 @@ for (const [type, shape] of Object.entries(SHAPES)) {
   label.textContent = NAMES[type];
   const count = document.createElement('small');
   count.textContent = shape.join('').replaceAll('.', '').length + ' 格';
-  if (type === 'gem') count.textContent += ' · 横或竖';
+  if (['gem', 'key', 'anchor', 'bow'].includes(type)) count.textContent += ' · 横或竖';
   label.append(count);
   card.dataset.piece = type;
   card.append(diagram, label);
